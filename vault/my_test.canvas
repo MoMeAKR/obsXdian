@@ -1,0 +1,487 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "text",
+      "text": "### rrrezresqdsqd\n\n```json \n{\n\"test\": \"hello\"\n}\n```",
+      "x": -448,
+      "y": -80,
+      "width": 311,
+      "height": 202,
+      "color": "0"
+    },
+    {
+      "id": "n2",
+      "type": "text",
+      "text": "Node 2qsdqdsq\n```python \na = 0\n```",
+      "x": 48,
+      "y": 144,
+      "width": 162,
+      "height": 131,
+      "color": "0"
+    },
+    {
+      "id": "657bacd212b9a3ee",
+      "type": "text",
+      "text": "quick | What's that aabout ? ",
+      "x": 624,
+      "y": 112,
+      "width": 378,
+      "height": 126,
+      "color": "0"
+    },
+    {
+      "id": "3115f294bdd10b89",
+      "type": "text",
+      "text": "\nOur internal study examined where future life sciences agency expansions are most likely to succeed, assessing market density, talent availability, policy environment, and long\u2011term business stability. While viable opportunities exist nationwide, the data show a clear strategic advantage in prioritizing Democratic\u2011leaning states for future brick\u2011and\u2011mortar and regional leadership investments.\n\nDemocratic\u2011leaning states more frequently host mature life science ecosystems: established biotech corridors, leading academic medical centers, and top-tier research universities. These environments generate higher concentrations of innovative biopharma, medtech, and digital health companies, creating stronger, more diversified pipelines for agency partnerships and integrated communications work.\n\nPolicy and funding patterns further reinforce this advantage. Democratic\u2011leaning states, on average, demonstrate greater public investment in healthcare, research, public health infrastructure, and science-driven innovation. This typically translates into more stable R&D funding, faster adoption of novel therapies and technologies, and a greater need for sophisticated market access, policy, and stakeholder engagement support\u2014areas where our capabilities are particularly well aligned.\n\nThese states also attract larger pools of specialized talent\u2014scientific, medical, analytical, and digital\u2014critical for servicing complex, evidence-driven accounts. There are nuances: some Republican-leaning states offer lower operating costs and selective incentives. However, our analysis concludes that, on balance, Democratic\u2011leaning states offer superior conditions for sustainable growth, talent acquisition, and long-term value creation in the life sciences sector.\n",
+      "x": 418.2776831786065,
+      "y": -64.53428470105476,
+      "width": 250,
+      "height": 60,
+      "color": "0"
+    },
+    {
+      "id": "3db3cc0bc00c0e84",
+      "type": "text",
+      "text": "23c457a1c6ddd2c6",
+      "x": -301.5647529255375,
+      "y": 357.1678066804441,
+      "width": 250,
+      "height": 60,
+      "color": "0"
+    },
+    {
+      "id": "80ccbcbf963ae4e1",
+      "type": "text",
+      "text": "# Combine Tool Wiki\n\n**Purpose:**\nCombine multiple tools or heuristic nodes from a canvas into a single, automated workflow script.\n\n**How to Use:**\n\n1. **Setup:**\n   - Add a node labeled 'Combine control center' and set its color to red (1).\n   - Select the sequence (directed graph) of tools/heuristics you want to combine and set their color to green (4).\n   - In the control center node, provide a JSON block with:\n     - `tools_source`: Path to your tools.json file.\n     - `script_output_path`: Where the final script will be saved.\n     - `workflow_desc`: Brief description of the workflow.\n     - `additional_guidelines`: (Optional) Any extra instructions for the workflow.\n\n2. **Plan Generation:**\n   - Run the tool. It will generate a plan node as a child of the control center node. Review and edit the plan if needed.\n\n3. **Script Generation:**\n   - Set the control center node to red (1) again and run the tool. It will generate and save the combined workflow script at the specified output path.\n\n**Notes:**\n- You can specify inputs/outputs at any stage to inform function rewriting.\n- The tool abstracts graph logic and automates downstream task integration.\n- After each step, the control center node resets to color 0.\n",
+      "x": 416,
+      "y": 368,
+      "width": 426,
+      "height": 358,
+      "color": "0"
+    },
+    {
+      "id": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "type": "text",
+      "text": "# The URL Query node you need \n\n```json \n\n{\n\"queries\": [\"What are the main metrics in this page ? \", \"What is the state mentionned ?\"],\n\"sources\": [   \"https://biofacilitiesmap.org/state/alaska/\",\n    \"https://biofacilitiesmap.org/state/connecticut/\",\n    \"https://biofacilitiesmap.org/state/delaware/\", \n    \"https://biofacilitiesmap.org/state/california/\"\n    ]\n}\n```",
+      "x": 720,
+      "y": 800,
+      "width": 500,
+      "height": 200,
+      "color": "0"
+    },
+    {
+      "id": "node-1766556425558",
+      "type": "text",
+      "text": "quick | say 'thank you' in ",
+      "x": -544,
+      "y": 512,
+      "width": 150,
+      "height": 60,
+      "color": "0"
+    },
+    {
+      "id": "node-1766556447131",
+      "type": "text",
+      "text": "Spanish",
+      "x": -544,
+      "y": 416,
+      "width": 150,
+      "height": 60,
+      "color": "0"
+    },
+    {
+      "id": "96091d60-6808-42fb-b6b8-0c8ce6a601dc",
+      "type": "text",
+      "text": "**Results for URL**: https://biofacilitiesmap.org/state/alaska/\n\n**User Query**: What are the main metrics in this page ? \n\n### Results below\n\nThe main metrics on this page are:\n\n1. **For a large, sparsely populated state like Alaska (with under 1 million residents), about 1,147 industry-supported jobs is meaningful but not huge in absolute terms. It represents a modest niche sector rather than a major employer.\n\nThe facility count labeled \u201cLA01\u201d likely reflects a code or data issue rather than a real quantity, so it cannot be interpreted as \u201ca lot\u201d or \u201ca little\u201d without clarification.  \n3. **Annual Average Wage:** $72,574  \n4. **Dollar Amount Invested in Clinical Trials:** $2.8 million  \n5. **Number of Clinical Trial Participants:** 245  \n6. **Total Clinical Trial Economic Impact:** $6.4 million",
+      "x": -240,
+      "y": 1200,
+      "width": 392,
+      "height": 212,
+      "color": "0"
+    },
+    {
+      "id": "cd6c4daa-e3c1-4ff7-9914-986d3d20c716",
+      "type": "text",
+      "text": "**Results for URL**: https://biofacilitiesmap.org/state/alaska/\n\n**User Query**: What is the state mentionned ?\n\n### Results below\n\nThe state mentioned is **Alaska**.",
+      "x": 272,
+      "y": 1376,
+      "width": 200,
+      "height": 221.91665649414062,
+      "color": "0"
+    },
+    {
+      "id": "e6286fc0-f084-4bc6-8b02-c240bdfe340f",
+      "type": "text",
+      "text": "**Results for URL**: https://biofacilitiesmap.org/state/connecticut/\n\n**User Query**: What are the main metrics in this page ? \n\n### Results below\n\nThe main metrics on this page are:\n\n1. **Total Number of Facilities in Connecticut**: 22  \n2. **Jobs Directly Supported by the Industry in Connecticut**: 24,251  \n3. **Annual Average Wage**: $136,103  \n4. **Total Clinical Trials**: 581  \n5. **Dollar Amount Invested in Clinical Trials**: $145.2 million  \n6. **Clinical Trial Participants**: 9,582  \n7. **Total Clinical Trial Economic Impact**: $374 million  \n\nAnd, broken down by congressional district, the page also gives:\n\n- **Number of facilities per district** (CT01, CT02, CT03, CT04)  \n- **Names of the bioscience facilities in each district**",
+      "x": 488,
+      "y": 1164,
+      "width": 200,
+      "height": 100,
+      "color": "0"
+    },
+    {
+      "id": "841886ee-e8cd-4a26-ab4d-d7936f4d317a",
+      "type": "text",
+      "text": "**Results for URL**: https://biofacilitiesmap.org/state/connecticut/\n\n**User Query**: What is the state mentionned ?\n\n### Results below\n\nThe state mentioned is **Connecticut**.",
+      "x": 496,
+      "y": 1360,
+      "width": 200,
+      "height": 100,
+      "color": "0"
+    },
+    {
+      "id": "65aa73f2-89cc-4980-bdf8-950ff99881a5",
+      "type": "text",
+      "text": "**Results for URL**: https://biofacilitiesmap.org/state/delaware/\n\n**User Query**: What are the main metrics in this page ? \n\n### Results below\n\nThe main metrics on this page are:\n\n1. **Total Number of Facilities in Delaware:** 6  \n2. **Jobs Directly Supported by the Industry in Delaware:** 7,190  \n3. **Annual Average Wage:** $131,612  \n4. **Dollar Amount Invested in Clinical Trials:** $7.3 million  \n5. **Clinical Trial Participants:** 770  \n6. **Total Clinical Trial Economic Impact:** $18.1 million  \n7. **Facilities by District (CT04):**  \n   - Total facilities in district: 6  \n   - Facility names:  \n     - Cairn Therapeutics, Inc.  \n     - Delaware BioScience Association  \n     - Delaware Prosperity Partnership  \n     - Incyte Corporation  \n     - Napigen, Inc.  \n     - Speratum Biopharma",
+      "x": 708,
+      "y": 1164,
+      "width": 200,
+      "height": 100,
+      "color": "0"
+    },
+    {
+      "id": "ed7d4b1b-474f-4d68-8a92-51ec2614076c",
+      "type": "text",
+      "text": "**Results for URL**: https://biofacilitiesmap.org/state/delaware/\n\n**User Query**: What is the state mentionned ?\n\n### Results below\n\nThe state mentioned is **Delaware**.",
+      "x": 708,
+      "y": 1364,
+      "width": 200,
+      "height": 100,
+      "color": "0"
+    },
+    {
+      "id": "9a761c4a-9a29-4091-bdf5-8ab15dee50e1",
+      "type": "text",
+      "text": "**Results for URL**: https://biofacilitiesmap.org/state/california/\n\n**User Query**: What are the main metrics in this page ? \n\n### Results below\n\nThe content is essentially a list of organizations grouped by district-like codes, with counts. The main metrics on this page are:\n\n1. **Number of organizations per code**  \n   Each \u201cCAxx\u201d or \u201cGA05\u201d entry has a number indicating how many organizations are listed under that code. For example:  \n   - CA01 1 \u2192 1 organization  \n   - CA02 4 \u2192 4 organizations  \n   - CA11 22 \u2192 22 organizations  \n   - CA15 52 \u2192 52 organizations  \n   - CA50 35 \u2192 35 organizations  \n   - GA05 1 \u2192 1 organization  \n\n2. **Total organizations listed**  \n   If you sum all the counts next to the codes, you get the total number of organizations on the page.\n\n3. **Organization names**  \n   The actual entities (companies, universities, councils, agencies, etc.) are listed under each code and count as individual data points.\n\nIf you\u2019d like, I can calculate the exact total number of organizations from this list.",
+      "x": 1280,
+      "y": 1184,
+      "width": 744,
+      "height": 564,
+      "color": "0"
+    },
+    {
+      "id": "e8f50882-1b4a-4777-aae7-c3bef8b52474",
+      "type": "text",
+      "text": "**Results for URL**: https://biofacilitiesmap.org/state/california/\n\n**User Query**: What is the state mentionned ?\n\n### Results below\n\nThe state mentioned is **California**.",
+      "x": 992,
+      "y": 1440,
+      "width": 200,
+      "height": 100,
+      "color": "0"
+    },
+    {
+      "id": "74055fe5-9738-460c-9253-4cfc22be0c4f",
+      "type": "text",
+      "text": "En fran\u00e7ais, pour dire \u00ab thank you \u00bb, on dit :\n\n**Merci**.",
+      "x": -848,
+      "y": 560,
+      "width": 150,
+      "height": 60,
+      "color": 0
+    },
+    {
+      "id": "node-1766673791887",
+      "type": "text",
+      "text": "### Simple Query\n\nNew variable based on inputs and user query\n\n```json\n{\n    \"type\": \"simple_query\",\n    \"query\": \"Give a list of popular sentences related to that concept \",\n    \"inner_variable\": [\n        \"/tmp/engine_node_ccaacf4c28697344/inner_ccaacf4c28697344.md\"\n    ]\n}\n```",
+      "x": -1280,
+      "y": 896,
+      "width": 310,
+      "height": 154.41668701171875,
+      "color": "0"
+    },
+    {
+      "id": "node-1766673823807",
+      "type": "text",
+      "text": "Money ",
+      "x": -1104,
+      "y": 672,
+      "width": 150,
+      "height": 60,
+      "color": "0"
+    },
+    {
+      "id": "9e0dcaf3-9bd9-4340-9c2c-54fcfbec308c",
+      "type": "text",
+      "text": "\n\nNouveau n\u0153ud",
+      "x": -576,
+      "y": 1008,
+      "width": 212.83331298828125,
+      "height": 154.41668701171875,
+      "color": "0"
+    },
+    {
+      "id": "node-1766675172184",
+      "type": "text",
+      "text": "### To Structured Data\n\nNew variable based on inputs and user query\n\n```json\n{\n    \"type\": \"to_structured_data\",\n    \"query\": \"flat list\",\n    \"inner_variable\": [\n        \"/tmp/engine_node_eca22ac9-18a2-4dd6-a058-cc96c7d9bad4/inner_eca22ac9-18a2-4dd6-a058-cc96c7d9bad4.md\"\n    ],\n    \"saved_path\": \"/tmp/engine_node_eca22ac9-18a2-4dd6-a058-cc96c7d9bad4/current_data.json\"\n}\n```",
+      "x": -1120,
+      "y": 1136,
+      "width": 310,
+      "height": 140,
+      "color": "0"
+    },
+    {
+      "id": "node-1766675197665",
+      "type": "text",
+      "text": "### Quick Script\n\nNew variable based on inputs and user query\n\n```json\n{\n    \"type\": \"quick_script\",\n    \"query\": \"scatter plot (with bright green hearts ) of lengths vs number of \\u2018e\\u2019. Name the image my_testDDD. Also, save a json with the values\",\n    \"inner_variable\": [\n        \"/tmp/engine_node_node-1766675197665/inner_node-1766675197665.md\"\n    ]\n}\n```",
+      "x": -1184,
+      "y": 1488,
+      "width": 246,
+      "height": 140,
+      "color": "0"
+    },
+    {
+      "id": "node-1766676966802",
+      "type": "text",
+      "text": "New variable based on inputs and user query",
+      "x": 176,
+      "y": 736,
+      "width": 360,
+      "height": 128,
+      "color": "0"
+    },
+    {
+      "id": "node-1766677057705",
+      "type": "text",
+      "text": "Writes a short script to comply with user query. Automatic execution",
+      "x": 256,
+      "y": 240,
+      "width": 200,
+      "height": 80,
+      "color": "0"
+    },
+    {
+      "id": "node-1766677212864",
+      "type": "text",
+      "text": "New variable based on inputs and user query",
+      "x": 0,
+      "y": 400,
+      "width": 296,
+      "height": 80,
+      "color": "0"
+    },
+    {
+      "id": "node-1766679212822",
+      "type": "text",
+      "text": "### Loader\n\nLoad function with this node\n\n```json\n{\n    \"type\": \"loader\",\n    \"func_name\": \"quick\",\n    \"module\": \"hub_quick_heuristics\",\n    \"source_file\": \"\",\n    \"resulting_functions\": [\n        \"/tmp/interm_quick_b5f56760-668.py\"\n    ]\n}\n```",
+      "x": -288,
+      "y": 688,
+      "width": 200,
+      "height": 80,
+      "color": "0"
+    },
+    {
+      "id": "6edb0f74-fc21-470e-a91f-c4ff75264089",
+      "type": "text",
+      "text": "```python\n\nimport codecs\nimport json\nimport os\nimport shutil\nimport pandas as pd\nimport networkx as nx\nimport hub_agents\nimport uuid\nimport hub_loc_utils\nimport PIL.Image\nimport hub_utils\nimport re\nimport numpy as np\nimport inspect\nimport momeutils\nimport subprocess\nimport mcodeutils\nimport hashlib\n\n\ndef quick(data_path): \n    \"\"\"\n    Quick call to LLM with single (no hierarchy) node context. Command is provided using orange (2) node, applied to green (4) nodes \n    Can be applied to multiple nodes. Generated answers are directly added as children nodes  \n    \"\"\"\n\n    data = json.load(open(data_path))\n    \n    # Find the command node (orange, color '2')\n    cmd_node = [n for n in data['nodes'] if n.get('color', '0') == '2'][0]\n\n    # Parsing user query \n    user_query = '\\n'.join(cmd_node['text'].strip().split('|')[1:])\n    model = \"default\"\n    if len(cmd_node['text'].strip().split('\\n')[0].split('|')) > 2: \n        user_query, model = cmd_node['text'].strip().split('\\n')[0].split('|')[1:]\n        print(model)\n    # Find all target nodes (green, color '4')\n    target_nodes = [node for node in data['nodes'] if node.get('color', '0') == '4']\n\n    for node in target_nodes:\n        \n        prompt = 'Target context\\n{sep}\\n{contents}\\n{sep}\\n\\n\\nUser query: {query}'.format(\n            sep='=-' * 10, contents=node['text'], query=user_query\n        )\n        results = momeutils.unconstrained_task(prompt, model = model)\n        try:\n            cleaned_results = momeutils.parse_json(results)\n            cleaned_results = momeutils.j_deco(cleaned_results)\n        except Exception as e:\n            momeutils.crline('Could not parse: {}'.format(e))\n            cleaned_results = results\n\n        # Prepare new node to be added (do not mutate data directly)\n        new_node = {\n            'id': hub_utils.generate_new_id(),\n            'type': 'text',\n            'text': cleaned_results,\n            'x': node['x'],\n            'y': node['y'] + node['height'],\n            'width': node['width'],\n            'height': node['height']\n        }\n        \n        local_updates = []\n        # Dispatch add_node update\n        local_updates.append({'action': 'add_node', 'node': new_node})\n\n        # Dispatch update_node to reset color of the processed node\n        local_updates.append({'action': 'update_node', 'node': {'id': node['id'], 'color': '0'}})\n        hub_utils.update_source(data_path, local_updates)\n\n\n    # Dispatch all updates via central handler for reactivity\n    hub_utils.update_source(data_path, [{'action': 'update_node', 'node': {'id': cmd_node['id'], 'color': '0'}}])\n```",
+      "x": 160,
+      "y": 544,
+      "width": 200,
+      "height": 80,
+      "color": "0"
+    },
+    {
+      "id": "4948c535-a4ee-4476-95a8-1fb506e80e1e",
+      "type": "text",
+      "text": "The main metrics are displayed on the **Alaska** state page of the Bio Facilities Map, here:\n\n$https://biofacilitiesmap.org/state/alaska/$\n\nqdsqdqsdsqd\n",
+      "x": 0,
+      "y": 896,
+      "width": 616,
+      "height": 244,
+      "color": "0"
+    },
+    {
+      "id": "node-1767338131392",
+      "type": "text",
+      "text": "# Test H1\n\nSome text \n\n## Test h2 \n\nSome other text \n",
+      "x": -592,
+      "y": 800,
+      "width": 278,
+      "height": 140,
+      "color": "0"
+    },
+    {
+      "id": "3bf250c9-5340-4986-b021-707c3d1da770",
+      "type": "text",
+      "text": "En espa\u00f1ol, \u201cthank you\u201d se dice:\n\n**\u201cGracias.\u201d**",
+      "x": -304,
+      "y": 480,
+      "width": 150,
+      "height": 60,
+      "color": "0"
+    },
+    {
+      "id": "node-1767340331250",
+      "type": "text",
+      "text": "New Node",
+      "x": 304,
+      "y": 112,
+      "width": 150,
+      "height": 60,
+      "color": "0"
+    },
+    {
+      "id": "66a98f91-7595-4dc3-b6cd-657e8a3d1da7",
+      "type": "text",
+      "text": "En el contexto que diste (espa\u00f1ol), \u201cthank you\u201d se dice:\n\n**Gracias.**",
+      "x": -192,
+      "y": 592,
+      "width": 150,
+      "height": 60,
+      "color": "0"
+    },
+    {
+      "id": "4d38a8a6-132c-4117-8bc5-5114b4ed2639",
+      "type": "text",
+      "text": "En espa\u00f1ol, \u201cthank you\u201d se dice:\n\n**\u201cGracias.\u201d**",
+      "x": -416,
+      "y": 572,
+      "width": 150,
+      "height": 82.91665649414062,
+      "color": "0"
+    }
+  ],
+  "edges": [
+    {
+      "id": "xy-edge__n2left-source-n1bottom-target",
+      "fromNode": "n2",
+      "toNode": "n1",
+      "fromSide": "left",
+      "toSide": "bottom"
+    },
+    {
+      "id": "xy-edge__n2top-source-n1right-target",
+      "fromNode": "n2",
+      "toNode": "n1",
+      "fromSide": "top",
+      "toSide": "right"
+    },
+    {
+      "id": "xy-edge__n2right-source-n1top-target",
+      "fromNode": "n2",
+      "toNode": "n1",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "3193d23d-c60e-4fad-b707-9ce0da11a0dc",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "10840c73-aedd-426f-8389-c8caefda40ff",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "5038a539-7483-4033-8240-2af2a6b97a2f",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "cd1be5cd-d2fa-4f39-891f-2495971f595c",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e68fe7ce-d1fd-431b-be3e-cb99715d5870",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "8ad86397-b4e7-45bc-87cf-9f72a6195557",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "9c900de5-7b11-4812-b746-20a500db9994",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "84d06e20-aae0-4cf3-9d80-ad2fa2634743",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "55252fe0-edd4-4ed9-91d5-bda0709c8727",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "082f8e0f-08b5-4185-9cd5-7c7ec1f24c26",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "942338f4-cec5-4734-adea-92b4a20314bb",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "70f94c60-14b3-4ef6-92e0-a732890048c9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "cd3ad803-2ccc-4c4b-890d-4392b01994a6",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "cd6c4daa-e3c1-4ff7-9914-986d3d20c716",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "5b03b676-75d9-4c9c-aabb-14d635d5e93d",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "e6286fc0-f084-4bc6-8b02-c240bdfe340f",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "3a971cee-8e67-49d6-bd22-98505e306433",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "841886ee-e8cd-4a26-ab4d-d7936f4d317a",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "364d121a-2fbf-4d02-a8ea-6b790824077e",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "65aa73f2-89cc-4980-bdf8-950ff99881a5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "81dde870-2dd8-49b9-95c6-340af2fcbc56",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "ed7d4b1b-474f-4d68-8a92-51ec2614076c",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "75b0704b-8d3a-4afe-8cda-26ef88fef251",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "9a761c4a-9a29-4091-bdf5-8ab15dee50e1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "4835d226-42ae-4ce7-97e5-8859cf4309dd",
+      "fromNode": "a284c5a1-2a7d-48f5-bbd9-f05572ff7dad",
+      "toNode": "e8f50882-1b4a-4777-aae7-c3bef8b52474",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "xy-edge__node-1766673791887top-source-node-1766673823807bottom-target",
+      "fromNode": "node-1766673823807",
+      "toNode": "node-1766673791887",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "xy-edge__node-1766673791887bottom-source-node-1766675172184top-target",
+      "fromNode": "node-1766673791887",
+      "toNode": "node-1766675172184",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "xy-edge__node-1766675172184bottom-source-node-1766675197665top-target",
+      "fromNode": "node-1766675172184",
+      "toNode": "node-1766675197665",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "xy-edge__74055fe5-9738-460c-9253-4cfc22be0c4fbottom-source-node-1767338131392top-target",
+      "fromNode": "74055fe5-9738-460c-9253-4cfc22be0c4f",
+      "toNode": "node-1767338131392",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "version": 843
+}

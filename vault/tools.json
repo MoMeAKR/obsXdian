@@ -1,0 +1,986 @@
+{
+    "available_tools": {
+        "CheckMySources": {
+            "desc": "This tool verifies user-requested sources by matching them with processed papers and updates the canvas with new nodes containing the matched sources.",
+            "tool_structure": {
+                "Collecting instructions and sources": {
+                    "desc": "Selects user request node and available papers from disk through regex and close matching.",
+                    "children": null
+                },
+                "Source node generation": {
+                    "desc": "Use the matched file paths to create new nodes with source information",
+                    "children": null
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "check_my_sources",
+            "wiki": "# CheckMySources\n\nTo use this tool, set one request node to the red tag. It will run a deterministic (close + regex) search for local papers"
+        },
+        "FollowUpQuestion": {
+            "desc": "This tool processes a canvas file to generate follow-up answers to user queries by analyzing source nodes, creating new nodes with the answers, and updating the canvas with these new nodes and their connections.",
+            "tool_structure": {
+                "Collecting user query and target nodes": {
+                    "desc": "Selects user query node and source nodes for processing.",
+                    "children": null
+                },
+                "Processing loop": {
+                    "desc": "For each target node, read the content and generate a follow-up answer to the user query.",
+                    "children": {
+                        "Node and edge generation": {
+                            "desc": "Create new nodes with the generated answers and connect them to the source nodes.",
+                            "children": null
+                        }
+                    }
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "follow_up_question",
+            "wiki": "# More (follow-up) questions wiki ! Use this tool by marking user query nodes with color '1' (red) and source nodes with color '4' (green) in the canvas file to generate follow-up answers based on the source content. (Careful, the tool looks for a 'path' json field in the node)"
+        },
+        "ExplainConcept": {
+            "desc": "This tool processes a canvas file to generate explanations for selected nodes using a language model, creates new nodes with these explanations, and updates the canvas file accordingly.",
+            "tool_structure": {
+                "Node selection": {
+                    "desc": "Collects all nodes with color \"1\" (red) for processing",
+                    "children": null
+                },
+                "Processing loop": {
+                    "desc": "For each selected node, retrieve the hierarchy and generate an explanation.",
+                    "children": {
+                        "LLM call": {
+                            "desc": "Generate an explanation based on the hierarchy and the selected node text.",
+                            "children": null
+                        },
+                        "Node and edge generation": {
+                            "desc": "Create a new node with the explanation and connect it to the selected node.",
+                            "children": null
+                        }
+                    }
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "explain_concept",
+            "wiki": "# Concept explainer wiki ! \n\nTo use this tool, select nodes with color '1' (red) in the canvas file to generate explanations using an LLM, which are then added as new nodes connected to the original ones."
+        },
+        "PaperStudyHelper": {
+            "desc": "This tool processes a canvas file to generate explanations and summaries for selected nodes using a language model, and creates new nodes with these explanations in the canvas.",
+            "tool_structure": {
+                "Node selection": {
+                    "desc": "Collects all nodes with color \"1\" (red) for processing",
+                    "children": null
+                },
+                "Processing loop": {
+                    "desc": "For each selected node, retrieve the hierarchy and generate an explanation.",
+                    "children": {
+                        "LLM call": {
+                            "desc": "Generate an explanation based on the hierarchy and the selected node text.",
+                            "children": {
+                                "Node and edge generation": {
+                                    "desc": "Create a new node with the explanation and connect it to the selected node.",
+                                    "children": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "paper_study_helper",
+            "wiki": "# Paper study helper wiki\n\nTo use the paper_study_helper tool, select nodes with color '1' (red) in the canvas file to generate explanations and summaries using an LLM, which are then added as new nodes connected to the original ones."
+        },
+        "QUrl": {
+            "desc": "This tool takes a node containing user queries and source URLs, retrieves and processes the content from each URL, answers each query using the content, and adds the results as new nodes linked to the original node in a graph structure.",
+            "tool_structure": {
+                "Node selection": {
+                    "desc": "Selects a single red node",
+                    "children": null
+                },
+                "Processing loop": {
+                    "desc": "Querying LLM with user request and parsed url content",
+                    "children": {
+                        "LLM call": {
+                            "desc": "Merges user query with collected content",
+                            "children": null
+                        },
+                        "Node generation": {
+                            "desc": "Puts results in new nodes and creates an edge between source node and new one",
+                            "children": null
+                        }
+                    }
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "q_url",
+            "wiki": "# Q-Url wiki\n\n Select a node with color '1' (red) containing a list of queries and sources, then run the tool to generate answer nodes for each query-source pair as children of the selected node.",
+            "opening_action": "open_node",
+            "fill_with": "# The URL Query node you need \n\n```json \n\n{\n\"queries\": [],\n \n\"sources\": [] \n\n}\n```"
+        },
+        "BinaryClassifyAndFilter": {
+            "desc": "This tool processes a graph-based data file, uses an LLM to perform binary classification between a user query and each target node, and removes nodes and edges where the classification result is false.",
+            "tool_structure": {
+                "Node selection": {
+                    "desc": "Red (1) for query, Green (4) for targets (no assumption on format in target nodes)",
+                    "children": null
+                },
+                "Processing loop": {
+                    "desc": "Parses each node and binary answers that can result in deletion",
+                    "children": {
+                        "LLM call": {
+                            "desc": "expects a binary JSON {\"result\": true/false}",
+                            "children": null
+                        },
+                        "Node deletion": {
+                            "desc": "Saves nodes and edges shall they be identified as False",
+                            "children": null
+                        }
+                    }
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "binary_classify_and_filter",
+            "wiki": "# Binary Classifier\n\nSelect a red node (color 1) with a binary classification query and green nodes (color 4) as targets; the tool will keep green nodes matching the query and remove those that do not."
+        },
+        "DynamicGraphMaker": {
+            "desc": "This tool dynamically structures raw data and generates interactive graphs by applying user-defined queries and linking logic to visualize relationships between extracted entities.",
+            "tool_structure": {
+                "Initial node selection": {
+                    "desc": "Selects cmd node + prepares graph",
+                    "children": null
+                },
+                "Major usage fork": {
+                    "desc": "Either graph generation (second stage) or data structuration (first stage)",
+                    "children": {
+                        "Graph generation": {
+                            "desc": "identifying parameters and inputs for the node agregation algorithm",
+                            "children": null
+                        },
+                        "Creating the graph": {
+                            "desc": "Local instantiation of the graph",
+                            "children": null
+                        },
+                        "Preparing the structure": {
+                            "desc": "Either preparing specialized llm calls or applying them to existing data",
+                            "children": {
+                                "Applying llm calls functions to existing data": {
+                                    "desc": null,
+                                    "children": null
+                                },
+                                "Creating Specialized LLM calls": {
+                                    "desc": "Based on user queries, creating a set of functions including LLM calls and structuration",
+                                    "children": null
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "dynamic_graph_maker",
+            "wiki": "# Dynamic Graph Maker, the Wiki \n\nDynamic Graph Maker (stemming from some work I did for mapping hydrogen industrial landscape, but that's another story y'all)  is a two-stage tool for structuring and visualizing data as a graph. \nTo use it: (1) Create a node labeled '# The structure making node' with a JSON block specifying 'target_data_path', 'shared_context', and a list of 'user_queries'. Run the tool to generate child nodes (agent functions) for each query and extract structured data. (2) Once data is structured, create a node labeled '# The graph making node' with a JSON block specifying 'target_data_path', 'output_folder_name', 'linking_logic_fields', and 'to_also_display'. Run the tool again to build and visualize the dynamic graph based on the structured data. Always select the relevant node and set its color to red (1) before running the tool.",
+            "opening_action": "open_node | 2",
+            "fill_with": "# The structure making node\n\n\nThis is the node you need once the raw data has been structured with the answers to user questions\n\n```json\n{\n    \"target_data_path\": \"/home/mehdimounsif/Codes/my_libs/mome_hub/tmp_only_raw.json\",\n    \"shared_context\": \"Figuring out how hydrogen industry is structured\", \n   \"user_queries\": [\"list of dicts [Money sending, receiver, amount]\", \"list of dicts [technical_typology, main_benefits (if any is written), limitations (if any is written)]\", \"list of dicts [company, country_involved, context]\"]\n}\n``` |# The graph making node\n\n\nThis is the node you need once the raw data has been structured with the answers to user questions\n\n```json\n{\n    \"target_data_path\": \"\",\n    \"output_folder_name\": \"\",\n    \"linking_logic_fields\": [\n            \"f_name\",\n            \"field\"\n    ],\n    \"to_also_display\": [\n      [\n        \"f_name\",\n        \"field\"\n    ]  \n    ]\n}\n```"
+        },
+        "ClusterFromList": {
+            "desc": "This tool clusters a list of items based on pairwise correlations, generates concise cluster titles using an LLM, and updates a node-based data structure with the results.",
+            "tool_structure": {
+                "Node selection and parsing": {
+                    "desc": "Process is applied to single node with expected 'result_path' and 'to_cluster' fields",
+                    "children": null
+                },
+                "Pairwise correlation and clustering": {
+                    "desc": "Apply the algorithms inspired from 'What Lives' and included in mOmE libs.",
+                    "children": null
+                },
+                "Sub-nodes generation loop": {
+                    "desc": "Create nodes for visualizing the clusters",
+                    "children": null
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "cluster_from_list",
+            "wiki": "To use the clustering tool, select a node with color '1' (red) containing a JSON block with two fields: 'result_path' (where the correlation matrix will be saved) and 'to_cluster' (a list of items to cluster). Optionally, you can provide 'shared_context' for better clustering and/or a 'source' field (path to a JSON file with items; this takes priority over 'to_cluster'). You may also specify a 'threshold' for cluster separation. Run the tool: it will compute pairwise correlations, perform hierarchical clustering, and generate a new sub-node for each cluster with a concise, LLM-generated title. Each step is saved to 'result_path', allowing you to resume or extend clustering as new items are added. After running, the original node color resets to '0'.",
+            "opening_action": "open_node",
+            "fill_with": "# The Clustering Node You've Always Dreamed Of\n\n\nEach step is saved in result_path, meaning it can resume and extend the clusters when elements are added.\n\n```json\n\"{\n    \"result_path\": \"/home/mehdimounsif/courcoux_correlation_matrix.csv\",\n    \"source\": \"/home/mehdimounsif/courcoux_us.json\",\n    \"shared_context\": \"Job descriptions, possibly in the biotech or life science industry\",\n    \"to_cluster\": [\n        \"Wooow, o3 is really super cheap, amazing\"\n    ]\n}\"\n```"
+        },
+        "SimpleBayesModel": {
+            "desc": "This tool automates a Bayesian analysis workflow by labeling source data with an LLM and aggregating results for analysis, updating nodes in a structured canvas based on their roles.",
+            "tool_structure": {
+                "Node selection": {
+                    "desc": "Identifies command nodes (red, 1)",
+                    "children": null
+                },
+                "Processing loop": {
+                    "desc": "Either through source node handling (labelling) or actual analysis",
+                    "children": {
+                        "Handle sources": {
+                            "desc": "Specific function to process source nodes with LLM call",
+                            "children": null
+                        },
+                        "Launch analysis": {
+                            "desc": "Aggregates data from sources nodes and controls from scoring nodes, launches analysis",
+                            "children": null
+                        }
+                    }
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_analysis_tools.py",
+            "function": "simple_bayes_model",
+            "wiki": "# Simple Bayes Model Wiki\n\n**How to use this tool:**\n\n1. **Select the tool:**  \n   - The canvas and group structure are created automatically.\n\n2. **Add and configure nodes:**  \n   - Add nodes to the groups:\n     - **# Source**: Needs `source` file path and `output_folder`.\n     - **# Scoring**: Needs `labelling_query` and `score_col`.\n     - **# Analysis**: Needs `local_result_folder`.\n\n3. **Mark command nodes:**  \n   - Set color **1** (red) for `# Source` and `# Analysis` nodes you want to process.\n\n4. **Run the tool:**  \n   - Red `# Source` nodes: Data is labelled with the LLM and saved.\n   - Red `# Analysis` nodes: Source data is aggregated and analyzed; results are saved and displayed.\n\n5. **After processing:**  \n   - Processed nodes are reset to color 0.\n\n**Summary:**  \n- Select the tool, add/configure nodes, mark them red, and run to automate labelling and Bayesian analysis.",
+            "opening_action": "open_group_with_structure",
+            "source_structure": "group_structures/simple_bayes_0.json"
+        },
+        "CombineTool": {
+            "desc": "This tool combines selected tools or heuristic nodes from a canvas into a single workflow script by generating a user-validated plan and then producing a minimal, automated script based on the selected sequence.",
+            "tool_structure": {
+                "Loading data and setup": {
+                    "desc": "Prepares data, nodes, graph and tools",
+                    "children": null
+                },
+                "Plan preparation": {
+                    "desc": "Builds sources, prepares pseudo-code based on target sequence and produces the plan",
+                    "children": null
+                },
+                "Plan execution": {
+                    "desc": "Converts existing code, merges snippets and saves file.",
+                    "children": null
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "combine_tool",
+            "wiki": "# Combine Tool Wiki\n\n**Purpose:**\nCombine multiple tools or heuristic nodes from a canvas into a single, automated workflow script.\n\n**How to Use:**\n\n1. **Setup:**\n   - Add a node labeled 'Combine control center' and set its color to red (1).\n   - Select the sequence (directed graph) of tools/heuristics you want to combine and set their color to green (4).\n   - In the control center node, provide a JSON block with:\n     - `tools_source`: Path to your tools.json file.\n     - `script_output_path`: Where the final script will be saved.\n     - `workflow_desc`: Brief description of the workflow.\n     - `additional_guidelines`: (Optional) Any extra instructions for the workflow.\n\n2. **Plan Generation:**\n   - Run the tool. It will generate a plan node as a child of the control center node. Review and edit the plan if needed.\n\n3. **Script Generation:**\n   - Set the control center node to red (1) again and run the tool. It will generate and save the combined workflow script at the specified output path.\n\n**Notes:**\n- You can specify inputs/outputs at any stage to inform function rewriting.\n- The tool abstracts graph logic and automates downstream task integration.\n- After each step, the control center node resets to color 0.\n",
+            "opening_action": "open_node",
+            "fill_with": "### Combine Control Center\n\n```json \n{\n\t\"tools_source\": \"/home/mehdimounsif/obsidian/m0me/tools.json\", \n\t\"script_output_path\": \"/tmp/test_combine.py\", \n\t\"workflow_desc\": \"Workflow to update multiple caption files based on some user provided context. Each file must be processed separately\", \n\t\"additional_guidelines\": \"During the translation (quick), ask the model to output a json with a single key (eg result) so it can be parsed. No need to reuse j_deco\"\n}\n```"
+        },
+        "BuildBaseSys": {
+            "desc": "This tool builds, executes, and manages the results of a system dynamics simulation pipeline based on a command node and its group context from a JSON canvas file.",
+            "tool_structure": {
+                "Load commands": {
+                    "desc": "Collect command node and options",
+                    "children": null
+                },
+                "Build system dynamics": {
+                    "desc": "Compiles the system dynamics component based on the elements in the group to which the command node belongs",
+                    "children": null
+                },
+                "Execution and results management": {
+                    "desc": "Running subprocess and saves results to a local node",
+                    "children": null
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "build_base_sys",
+            "wiki": "# System Dynamics Simulation Tool Wiki\n\n**Purpose:**\nAutomate the construction and simulation of a system dynamics model using nodes from a canvas group.\n\n**How to Use:**\n1. **Prepare the Canvas:**\n   - Add and configure nodes representing system elements within a group.\n   - Add a command node (set its color to red, '1') containing a JSON block with experiment management settings (e.g., `exp_management` with `target_file` and `results_file`).\n\n2. **Run the Tool:**\n   - Execute the tool. It will:\n     - Collect system nodes from the group.\n     - Build the system structure and generate a simulation script.\n     - Run the simulation and process results.\n     - Add a new results node as a neighbor to the command node.\n     - Reset the command node color to '0'.\n\n**Notes:**\n- Supported evaluation modes: `default`, `spectrum`, `2d_metric` (set in the command node JSON).\n- Errors during simulation are printed, and the command node is reset.\n- Results and optional images are displayed in the new results node.\n\n**Summary:**\nConfigure system nodes and a red command node in a group, run the tool, and view simulation results in the canvas.",
+            "opening_action": "open_group_with_structure",
+            "source_structure": "group_structures/sys_dyn_0.json"
+        },
+        "BuildBaseDt": {
+            "desc": "Builds and executes a decision tree from a canvas file, then saves the results back to the file.",
+            "tool_structure": {
+                "Load commands": {
+                    "desc": "Collect command node and options",
+                    "children": null
+                },
+                "Build decision tree": {
+                    "desc": "Compiles the decision tree based on the elements in the group to which the command node belongs",
+                    "children": null
+                },
+                "Execution and results management": {
+                    "desc": "Generate code, run, and save results",
+                    "children": null
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "build_base_dt",
+            "wiki": "# Decision Tree Builder Wiki\n\n**Purpose:**\nAutomatically build and execute a decision tree based on nodes in a canvas group.\n\n**How to Use:**\n1. **Prepare the Canvas:**\n   - Organize decision tree nodes within a group.\n   - Add a 'Control node' and set its color to red (1).\n   - Ensure a utility node (starting with '### Utility') is present and well-defined in the group.\n\n2. **Run the Tool:**\n   - Execute the tool with the path to your canvas file.\n   - The tool will:\n     - Infer the decision tree structure from the group.\n     - Generate and run a decision tree script.\n     - Add a results node to the canvas and reset the control node color.\n\n**Notes:**\n- The tool requires a single root node in the decision tree structure.\n- Results and optional images are displayed in the new results node.\n- Errors during execution are printed, and the control node is reset.\n",
+            "opening_action": "open_group_with_structure",
+            "source_structure": "group_structures/dt_0.json"
+        },
+        "BayesBinomComp": {
+            "desc": "This tool performs Bayesian binomial comparison workflows by labelling data or running Bayesian analysis based on commands in a JSON file.",
+            "tool_structure": {
+                "Data I/O": {
+                    "desc": "Open and load most relevant nodes",
+                    "children": null
+                },
+                "Labelling mode": {
+                    "desc": "Creates labels according to the user query",
+                    "children": null
+                },
+                "Modelling and execution": {
+                    "desc": "Uses binomial bayesian analysis to compute posterior distributions",
+                    "children": null
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_analysis_tools.py",
+            "function": "bayes_binom_comp",
+            "wiki": "Bayesian Binomial Comparison Tool\n\nHow to Use:\n1. Prepare your canvas JSON file with nodes:\n   - Add a command node (color '1', red) containing a JSON block with 'mode' ('label' or 'run'), 'target_sources' (list), and other parameters.\n   - Add one or more target nodes (color '4', green) referencing source data for labelling and analysis.\n\n2. Labelling Mode ('label'):\n   - Set the command node's 'mode' to 'label'.\n   - Run the tool: Each target node is processed for labelling according to the user query, and results are saved back to the JSON file. Target nodes are reset to color '0'.\n\n3. Modelling Mode ('run'):\n   - Set the command node's 'mode' to 'run'.\n   - Run the tool: The labelled data in 'target_sources' is used to perform Bayesian binomial analysis. Results are saved as a new node in the canvas.\n\n4. After each operation, the command node color resets to '0' and the JSON file is updated.\n\nSummary: Configure a red command node and green target nodes, set the desired mode, and run the tool to automate labelling and Bayesian binomial analysis.",
+            "opening_action": "open_multiple_nodes",
+            "source_structure": "group_structures/simple_bayes_binom.json"
+        },
+        "RedesLiLatestPosts": {
+            "desc": "This tool collects the latest LinkedIn posts from specified targets and saves their text content to a JSON file.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_redes.py",
+            "function": "redes_li_latest_posts",
+            "wiki": "# LinkedIn Latest Posts Collector Wiki\n\n**Purpose:**\nCollect the latest LinkedIn posts for multiple targets and save them to a specified file.\n\n**How to Use:**\n1. In your canvas JSON, add a command node (set color to '1', red) with a JSON block containing:\n   - `targets`: List of LinkedIn profile URLs or IDs to scrape.\n   - `save_path`: Path to the JSON file where results will be saved.\n   - `save_mode`: 'a' to append to existing results, or any other value to overwrite.\n2. Run the tool. It will:\n   - Scrape recent posts for each target using the mini_redes library.\n   - Save the collected post texts to `save_path` (appending or overwriting as specified).\n   - Reset the command node color to '0'.\n\n**Summary:**\nConfigure a red command node with `targets`, `save_path`, and `save_mode`, then run the tool to collect and save the latest LinkedIn posts.",
+            "opening_action": "open_multiple_nodes",
+            "source_structure": "group_structures/redes_linkedin_latest_posts.json"
+        },
+        "BuilderCreateVariant": {
+            "desc": "This tool generates and integrates customized function variants into a codebase based on user requirements and existing templates, updating files, clipboard, and a node graph accordingly.",
+            "tool_structure": {
+                "I/O": {
+                    "desc": "Loading command nodes",
+                    "children": null
+                },
+                "Processing loop": {
+                    "desc": "Producing and displaying code",
+                    "children": {
+                        "Producing the variant code": {
+                            "desc": "LLM query",
+                            "children": null
+                        },
+                        "Post-processing based on node": {
+                            "desc": "Save and display",
+                            "children": null
+                        }
+                    }
+                }
+            },
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_builder.py",
+            "function": "builder_create_variant",
+            "wiki": "# Builder Create Variant Tool Wiki\n\n**Purpose:**\nAutomatically generate a variant of a function template based on user requirements and integrate it into your codebase.\n\n**How to Use:**\n1. **Prepare Command Node:**\n   - In your canvas JSON, add a command node (set color to '1', red) with a JSON block specifying:\n     - `main_func_name`: Name of the function to generate.\n     - `target_file`: (Optional) Path to save the generated function (defaults to `/tmp/builder_tatin_results.py`).\n     - `to_clipboard`: (Optional, bool) Copy result to clipboard.\n     - `single_block`: (Optional, bool) If false, dependencies are displayed as separate nodes.\n     - Any additional user requirements or examples in the node text.\n\n2. **Run the Tool:**\n   - Execute the tool. It will:\n     - Analyze the template and user request.\n     - Generate a function variant using the existing codebase as context.\n     - Save the new function to the specified file and optionally copy it to the clipboard.\n     - Display the result as a new node (and dependencies if present).\n     - Reset the command node color to '0'.\n\n**Summary:**\nMark a red command node with your requirements and options, run the tool, and receive a tailored function variant saved to your codebase and displayed in the canvas."
+        },
+        "ArxivQuestion": {
+            "desc": "This tool processes a list of arXiv paper links and user queries, generates answers for each query-paper pair, optionally saves results to disk, and adds the answers as new nodes in a data structure.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_biblio.py",
+            "function": "arxiv_question",
+            "wiki": "Arxiv Question Tool\n\nPurpose:\nAnswer multiple questions about Arxiv papers and add the answers as new nodes in your canvas.\n\nHow to Use:\n1. In your canvas JSON, add a command node (set color to '1', red) with a JSON block containing:\n   - \"targets\": List of Arxiv PDF URLs.\n   - \"queries\": List of questions to ask about each paper.\n   - \"result_file\": (Optional) Path to save/load answers.\n\n   Example:\n   {\n     \"targets\": [\"https://arxiv.org/pdf/2403.11497\"],\n     \"queries\": [\"Describe the benchmarks\", \"Another question\"],\n     \"result_file\": \"/tmp/my_test.json\"\n   }\n\n2. Run the tool. For each (paper, question) pair, a new answer node is created and linked in the canvas. Answers are saved to 'result_file' if provided, and existing answers are reused.\n\n3. After running, the command node color resets to '0'.\n\nSummary:\nConfigure a red command node with Arxiv links and questions, run the tool, and get answer nodes for each query-paper pair, optionally saving results to disk.",
+            "opening_action": "open_node",
+            "fill_with": "# ArXiV questions \n\nTargets must be arxiv links. Ask multiple queries and enjoy the power of docling \n\n```json \n{\n        \"targets\": [\"some_arxiv_link\"], \n        \"queries\": [ \"Describe the benchmarks\", \"Another question\", \"Still another\"], \n        \"result_file\": \"/tmp/my_test.json\"\n        \n}\n```"
+        },
+        "ArxivCheckSources": {
+            "desc": "This tool checks references for a list of arXiv papers using user-defined constraints and adds the results as new nodes in a data structure, optionally saving them to a file.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_biblio.py",
+            "function": "arxiv_check_sources",
+            "wiki": "# Arxiv Sources Check Tool Wiki\n\n**Purpose:**\nQuery and filter references from Arxiv papers using user-defined constraints, and add results as new nodes in your canvas.\n\n**How to Use:**\n1. In your canvas JSON, add a command node (set color to '1', red) with a JSON block containing:\n   - \"targets\": List of Arxiv PDF URLs.\n   - \"constraints\": Filtering condition for references (e.g., \"year > 2020\").\n   - \"result_file\": (Optional) Path to save/load results.\n\n   Example:\n   ```json\n   {\n     \"targets\": [\"some_arxiv_link\"],\n     \"constraints\": \"year > 2020\",\n     \"result_file\": \"/tmp/my_test.json\"\n   }\n   ```\n\n2. Run the tool. For each target, references are filtered by the constraints and added as new result nodes in the canvas. Results are saved to 'result_file' if provided.\n\n3. After running, the command node color resets to '0'.\n\n**Summary:**\nConfigure a red command node with Arxiv links and constraints, run the tool, and get filtered reference nodes for each paper, optionally saving results to disk.",
+            "opening_action": "open_node",
+            "fill_with": "# ArXiV sources check \n\nTargets must be arxiv links. Provide constraints to filter references. \n\n```json \n{\n        \"targets\": [\"some_arxiv_link\"], \n        \"constraints\": \"Likeky to explain agentic scaffolding\", \n        \"result_file\": \"/tmp/my_test.json\"\n}\n```"
+        },
+        "ArxivThroughUserLens": {
+            "desc": "This tool processes a list of arXiv links, extracts references from each through a specified user perspective, and adds the results as new nodes to the data structure.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_biblio.py",
+            "function": "arxiv_through_user_lens",
+            "wiki": "# Arxiv Through User Lens Tool Wiki\n\n**Purpose:**\nExtract and summarize references from Arxiv papers through a user-defined perspective, adding the results as new nodes in your canvas.\n\n**How to Use:**\n1. In your canvas JSON, add a command node (set color to '1', red) with a JSON block containing:\n   - \"targets\": List of Arxiv PDF URLs.\n   - \"perspective\": A string describing the user's viewpoint or focus for extracting references.\n   - \"result_file\": (Optional) Path to save/load results.\n\n   Example:\n   ```json\n   {\n     \"targets\": [\"some_links\"],\n     \"perspective\": \"Illustrate how uninformed it is to expect AI to magically increase our understanding\",\n     \"result_file\": \"/tmp/my_user_lens.json\"\n   }\n   ```\n\n2. Run the tool. For each target, references are extracted and summarized according to the given perspective, and a new result node is added to the canvas. Results are saved to 'result_file' if provided.\n\n3. After running, the command node color resets to '0'.\n\n**Summary:**\nConfigure a red command node with Arxiv links and a perspective, run the tool, and get user-perspective reference summaries as new nodes, optionally saving results to disk.",
+            "opening_action": "open_node",
+            "fill_with": "# ArXiV sources through user lens \n\nTargets must be arxiv links. Provide a 'perspective' string to guide extraction. \n\n```json \n        {\"targets\": [\"some_links\"], \n        \"perspective\": \"Illustrate how uninformed it is to expect AI to magically increase our understanding \",\n        \"result_file\": \"/tmp/my_user_lens.json\"}\n        \n```"
+        },
+        "SmartdocImageConformity": {
+            "desc": "This tool analyzes a PDF document against a markdown specification to identify expected figures, locates their pages using image analysis, and checks if each figure matches its description, reporting results for each figure.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_smartdoc.py",
+            "function": "smartdoc_image_conformity",
+            "wiki": "Smartdoc Image Conformity Tool\n\nPurpose:\nAutomatically check if figures in a PDF match expectations described in a markdown specification, using page images and LLM validation.\n\nHow to Use:\n1. In your canvas JSON, add a command node (set color to '1', red) with a JSON block containing:\n   - \"pdf_path\": Path to the PDF file to audit.\n   - \"md_path\": Path to the markdown file describing expected figures.\n   Example:\n   {\n     \"pdf_path\": \"/path/to/document.pdf\",\n     \"md_path\": \"/path/to/specification.md\"\n   }\n2. Run the tool. It will:\n   - Extract expected figures from the markdown using the LLM.\n   - Render each PDF page to an image and assign figures to pages via LLM analysis.\n   - For each figure, validate if the page image matches the expected content (boolean + notes).\n   - Add a result node for each figure to the right of the command node, linked by edges.\n   - Reset the command node color to '0' and clean up generated images.\n\nSummary:\nConfigure a red command node with PDF and markdown paths, run the tool, and receive per-figure conformity results as new nodes in your canvas.",
+            "opening_action": "open_node",
+            "fill_with": "### Smartdoc image conformity\n\nIdentifies expected information in a set of figures. Finds figure pages and runs the check\n\n```json \n{\n        \"pdf_path\": \"/home/mehdimounsif/Akkodis/Protos/smartdoc/short_version.pdf\", \n        \"md_path\":\"/home/mehdimounsif/Akkodis/Protos/smartdoc/short_modified.md\"\n        \n}\n```"
+        },
+        "SmartdocDict": {
+            "desc": "Checks a document for terms that violate specific usage rules from a dictionary and reports failures as annotated nodes.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_smartdoc.py",
+            "function": "smartdoc_dict",
+            "wiki": "Smartdoc Dictionary Checker Tool\n\nPurpose:\nAutomatically audit a document segment for correct usage of specific terms based on custom word rules (e.g., allowed as verb, forbidden as noun).\n\nHow to Use:\n1. In your canvas JSON, add a command node (set color to '1', red) with a JSON block specifying:\n   - \"target_file\": Path to the document to check.\n   - \"dict_path\": Path to the JSON dictionary of word rules.\n   Example:\n   {\n     \"target_file\": \"/path/to/document.md\",\n     \"dict_path\": \"/path/to/techdict.json\"\n   }\n2. Run the tool. It will:\n   - Scan the document for each dictionary term.\n   - Check each occurrence against its rules using an LLM.\n   - For each violation, create a new node to the right of the command node, detailing the term, source text, and broken rules.\n   - Reset the command node color to '0'.\n\nSummary:\nConfigure a red command node with document and dictionary paths, run the tool, and receive violation reports as new nodes in your canvas.",
+            "opening_action": "open_node",
+            "fill_with": "### Smartdoc dico \n\nApplies a dictionary with specific word rules (eg: usage allowed as a verb but not a noun...) to a segment of a document. Flexible dict \n\n```json \n{\n        \"target_file\": \"/home/mehdimounsif/Akkodis/Protos/smartdoc/short_modified.md\",\n        \"dict_path\": \"/home/mehdimounsif/Akkodis/Protos/smartdoc/techdict_0.json\"\n}\n```"
+        },
+        "SmartdocFillDict": {
+            "desc": "This tool enhances a technical documentation dictionary by extracting new rule entries from a source PDF and updating the dictionary based on user-defined interpretation guidelines.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_smartdoc.py",
+            "function": "smartdoc_fill_dict",
+            "wiki": "Write it yourself",
+            "opening_action": "open_node",
+            "fill_with": "### Smartdoc dict enhancer\n\nIdentifies expected information in a set of figures. Finds figure pages and runs the check\n\n```json \n{       \"source_knowledge\":\"/home/mehdimounsif/Akkodis/Protos/smartdoc/mini_dico.pdf\",\n\"existing_dict_path\": \"/home/mehdimounsif/Akkodis/Protos/smartdoc/techdict_0.json\", \n\"enhanced_dict_path\": \"/home/mehdimounsif/Akkodis/Protos/smartdoc/techdict_1.json\",\n\"rules_interpretation\": \"Words in lowercase in the first column are not allowed, use second colum for replacement term\"\n\n}\n```"
+        },
+        "SimpleLoopFunction": {
+            "desc": "This tool generates and applies a custom Python loop function to process a list of items based on user queries and available functions, updating a data structure with the results.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_generated_tools.py",
+            "function": "simple_loop_function",
+            "wiki": "# Simple Loop Function Tool Wiki\n\n**Purpose:**\nAutomatically generate and apply a custom Python loop function to a list of items, using specified helper functions, and add the results as new nodes in your canvas.\n\n**How to Use:**\n1. In your canvas JSON, add:\n   - A command node (set color to '1', red) with a JSON block containing:\n     - `functions_to_use`: List of helper functions (each with `module`, `function`, and optional `usage_details`).\n     - `query`: Description of the processing you want to perform on each item.\n   - One or more target nodes (set color to '4', green), each containing a list of items to process in their `text` field (as JSON).\n\n2. Run the tool. It will:\n   - Generate a Python function (named `my_looped_process`) that processes a list of items according to your query, using the specified helper functions.\n   - Apply this function to each item in the target nodes.\n   - For each processed item, create a new result node to the right of the original node.\n   - Reset the colors of processed nodes to '0'.\n\n**Summary:**\nConfigure a red command node with helper functions and a query, and green target nodes with lists of items. Run the tool to generate and apply a custom loop function, with results added as new nodes in your canvas.",
+            "opening_action": "open_multiple_nodes",
+            "source_structure": "group_structures/simple_loop_function_0.json"
+        },
+        "SysDynMakeCycle": {
+            "desc": "Generates a system dynamics feedback or balancing loop using user-specified or available variables, and adds the resulting mechanisms as new nodes in the data structure.",
+            "tool_structure": {},
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "sys_dyn_make_cycle",
+            "wiki": "# System Dynamics Cycle Maker Tool Wiki\n\n**Purpose:**\nAutomatically generate a feedback or balancing loop (cycle) for a system dynamics model, using available variables and a user observation, and add the result as new nodes in your canvas.\n\n**How to Use:**\n1. **Prepare the Canvas:**\n   - Add a command node (set color to '1', red) with a JSON block containing:\n     - `mode`: Either \"fill\" (to auto-populate usable variables) or \"run\" (to generate a cycle).\n     - `usable_variables`: (List) Variables to use in the cycle (auto-filled in 'fill' mode).\n     - `query`: (String) User observation or description for the desired cycle (required in 'run' mode).\n     - `model`: (Optional) LLM model name.\n\n2. **Run the Tool:**\n   - In 'fill' mode: The tool collects all available variables and updates the command node.\n   - In 'run' mode: The tool uses the specified variables and user query to generate a compact feedback or balancing loop (3\u20135 mechanisms), and adds each mechanism as a new node to the right of the command node.\n\n3. **After Running:**\n   - The command node color resets to '0'.\n   - New nodes describing each mechanism in the generated cycle are added as neighbors.\n\n**Summary:**\nSet up a red command node with mode and variables, run the tool to auto-fill variables or generate a system dynamics cycle, and view the resulting mechanisms as new nodes in your canvas.",
+            "opening_action": "open_multiple_nodes",
+            "source_structure": "group_structures/sys_dyn_make_cycle_0.json"
+        }
+    },
+    "available_heuristics": {
+        "BasicJsonMerge": {
+            "desc": "Merges selected nodes from a canvas into a single JSON file and updates the canvas with the results.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "basic_json_merge",
+            "wiki": "To use this tool, select target nodes (color 4, green) to merge their JSON/text content into a single JSON file, add a command node (color 2, orange) with an optional output path in its text, then run the tool to generate a merged result node and reset node colors.",
+            "args": [
+                {
+                    "output_path": "Optional. The file path (absolute or relative) where the merged JSON should be saved. Specify this after the pipe symbol (|) in the command node. If a directory is given, a random filename will be generated inside it."
+                }
+            ]
+        },
+        "What": {
+            "desc": "Lists available heuristics and tools from configuration files, filters them based on instructions in a node, and updates the node with a markdown table of the results.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "what",
+            "wiki": "To use this tool, set a command node's color to '2', optionally add filter instructions separated by '|' in its text, then run the tool to display a markdown table of available heuristics and tools, filtered by your instructions, in the node's text.",
+            "args": [
+                {
+                    "Name": "Name of the heuristic or tool to filter for"
+                },
+                {
+                    "Type": "Type of the heuristic or tool to filter for (e.g., 'Heuristic', 'Tool')"
+                },
+                {
+                    "Desc": "Description keyword to filter heuristics/tools by"
+                }
+            ]
+        },
+        "Quick": {
+            "desc": "This tool processes green nodes in a data file by applying a user command from an orange node, generates LLM-based answers for each, adds them as child nodes, and resets node colors to indicate completion.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "quick",
+            "wiki": "To use this tool, set a command node to orange (color '2') with your query (after a '|'), select one or more green (color '4') target nodes, and run the tool to generate LLM-based answers as child nodes for each target; all processed node colors are reset after execution.",
+            "args": [
+                {
+                    "user_query": "The main user command or query to be applied to each target node. This is the text after the first pipe symbol (|) in the command node, and can span multiple lines or pipe-separated segments. It is used as the instruction for the LLM."
+                }
+            ]
+        },
+        "PlusData": {
+            "desc": "This tool processes a canvas JSON file, applies user instructions to specific nodes, generates and executes update scripts, and dispatches the resulting changes for reactivity and concurrency.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "plus_data",
+            "wiki": "To use this tool, set a command node to color '2' with your instruction, mark target nodes to color '4', and run the tool to automatically generate, execute, and apply data updates as new nodes in your canvas.",
+            "args": [
+                {
+                    "instruction": "The user instruction or command to apply to the target nodes; this is the text after the pipe symbol (|) in the command node and describes the modification or update to perform."
+                }
+            ]
+        },
+        "AddProgressNode": {
+            "desc": "This tool adds a progress bar node and connects it to each targeted node in a data file, updating their colors and saving the changes.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "add_progress_node",
+            "wiki": "To use this tool, set one command node to color '2' and target nodes to color '4' in your canvas JSON, then run the tool to add a progress bar node to each target and reset their colors.",
+            "args": []
+        },
+        "Openf": {
+            "desc": "This tool reads a JSON file describing nodes, finds a command node, opens specified files, creates new nodes with their contents, and dispatches updates for reactivity.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "openf",
+            "wiki": "To use this tool, add a command node with color '2' (orange) whose text contains a '|' followed by a comma-separated list of file paths; when run, the tool opens each file as a new node and then resets the command node's color.",
+            "args": [
+                {
+                    "file_list": "Comma-separated list of file paths to open, specified after the pipe symbol (|) in the command node's text."
+                }
+            ]
+        },
+        "Convo": {
+            "desc": "Processes a graph-based document to answer user queries using an LLM, updating the graph with responses and handling model selection and complementary content.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "convo",
+            "wiki": "To use this tool, set a command node to orange (color 2) to select the LLM and target nodes to green (color 4) for user queries, optionally add yellow (color 3) nodes for complementary content, then run the tool to generate LLM-based conversational responses as new nodes.",
+            "args": [
+                {
+                    "model": "Name of the LLM model to use for the conversation (e.g., 'g41', 'gpt-4', etc.)"
+                }
+            ]
+        },
+        "AsNextNodes": {
+            "desc": "Generates and adds recommended next-stage nodes to a canvas graph for each target node using an LLM, updating the canvas JSON in place.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "as_next_nodes",
+            "wiki": "To use this tool, set a command node to orange (color '2') with a user query, select target nodes as green (color '4'), and run the tool to generate recommended 'next stage' nodes for each target, which are added as children in the canvas.",
+            "args": [
+                {
+                    "user_query": "The main user query or instruction for the LLM to process. This is required and should be placed immediately after the first pipe symbol (|) in the command node's text."
+                },
+                {
+                    "model": "Optional. The LLM model name to use for generating next stage nodes. If provided, it should be placed after the second pipe symbol (|) in the command node's text."
+                }
+            ]
+        },
+        "ExtractSnippets": {
+            "desc": "Extracts and copies sorted code or text snippets from specific nodes in a canvas JSON file, then resets their colors and updates the file.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "extract_snippets",
+            "wiki": "To use this tool, set the command node to orange (color '2'), target nodes to green (color '4'), then run the tool to extract and copy sorted code/text snippets from the targets to the clipboard, resetting node colors afterward.",
+            "args": [
+                {
+                    "snippet_type": "Specifies the type of snippet to extract (e.g., 'python', 'bash'). Placed after the pipe '|' in the command node's text."
+                }
+            ]
+        },
+        "ExportSelection": {
+            "desc": "This tool loads a graph from a file, extracts target nodes and their edges, centers the nodes, and exports the selection to a new .canvas file.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "export_selection",
+            "wiki": "To use this tool, set a command node to orange (color 2) and target nodes to green (color 4), then run the tool to export the selected target nodes and their edges to a new .canvas file, resetting their colors afterward.",
+            "args": []
+        },
+        "SmartSplit": {
+            "desc": "Splits the text of selected nodes in a canvas JSON file into multiple child nodes using LLM-generated code, updating the canvas structure accordingly.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "smart_split",
+            "wiki": "To use the smart_split tool, set a command node to orange (color '2') and target nodes to green (color '4') in your canvas JSON, then run the tool to automatically split each target node's text into multiple child nodes using LLM-generated code.",
+            "args": [
+                {
+                    "json": "If present after the pipe (|), instructs the function to save split segments as JSON-formatted text in the new nodes."
+                },
+                {
+                    "additional_instructions": "Any other text after the pipe (|) is passed as instructions to the LLM agent to guide how the splitting should be performed (e.g., custom split rules, regex hints, etc.)."
+                }
+            ]
+        },
+        "AsChildren": {
+            "desc": "Adds a new child node with specified text to each green node in a canvas JSON, connects them, resets colors, and dispatches updates via a central handler.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "as_children",
+            "wiki": "To use this tool, set a command node to orange (color '2') with text after a '|' separator, select target nodes as green (color '4'), and run the tool to add a new child node with the specified text to each target, connecting them and resetting their colors.",
+            "args": []
+        },
+        "ConnectToParent": {
+            "desc": "Connects all selected green nodes to a single parent node in a specified direction, creating edges and resetting colors for reactivity.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "connect_to_parent",
+            "wiki": "To use this tool, set a command node to orange (color '2') and multiple target nodes to green (color '4'), specify the direction (top, bottom, left, right) in the command node text after '|', then run the tool to connect all targets to the extreme node in that direction and reset their colors.",
+            "args": [
+                {
+                    "direction": "Specifies which direction to select the parent node among targets; valid values are 'top', 'bottom', 'left', or 'right'."
+                }
+            ]
+        },
+        "ExpandNodes": {
+            "desc": "This tool updates all green nodes in a canvas JSON file to a specified width and height based on a command node's instructions, and resets their color.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "expand_nodes",
+            "wiki": "To use this tool, add a command node (color '2', orange) with text like 'expand_nodes | width,height', select target nodes (color '4', green), and run the tool to set their width and height in the canvas JSON.",
+            "args": [
+                {
+                    "width": "The desired width for all target nodes (green, color '4'), specified as the first value after the pipe symbol."
+                },
+                {
+                    "height": "The desired height for all target nodes (green, color '4'), specified as the second value after the comma."
+                }
+            ]
+        },
+        "BasicCombine": {
+            "desc": "Combines the text of selected green nodes into a new node, using a specified separator, and resets their colors in the data file.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "basic_combine",
+            "wiki": "To use this tool, set the command node to orange (color '2'), select target nodes as green (color '4'), optionally specify a custom separator after '|' in the command node's text, and run the tool to combine the target nodes' texts into a new node at their mean position.",
+            "args": [
+                {
+                    "separator": "Custom separator string to use when joining the texts of the target nodes; specified after the '|' in the command node."
+                }
+            ]
+        },
+        "GetUrl": {
+            "desc": "Fetches the content of a URL for each selected node in a canvas, converts it to markdown, and adds it as a new neighboring node in the specified direction.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "get_url",
+            "wiki": "To use this tool, add an orange (color 2) node with text 'get_url | <url> | [optional: left/right/up/down/top/bottom]' to your canvas JSON, then run the tool to fetch the URL's content as markdown and add it as a new neighbor node at the specified position.",
+            "args": [
+                {
+                    "url": "The web address to fetch and convert to markdown."
+                },
+                {
+                    "location_offset": "Optional. Specifies where to place the new node relative to the current node. Accepts: left, right, up, down, top, bottom."
+                }
+            ]
+        },
+        "SysDynConstantFrom": {
+            "desc": "This tool reads a system dynamics canvas JSON file and, for each target node, generates and attaches constant-type intermediate nodes using a template, updating the canvas in place.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "sys_dyn_constant_from",
+            "wiki": "To use this tool, set a command node (color 2) with connection parameters and one or more target nodes (color 4), then run the tool to generate and attach constant-type intermediate nodes to each target, updating the canvas JSON in place.",
+            "args": [
+                {
+                    "transform_as": "Type of variable transformation to apply (e.g., 'flow', 'stock', etc.). This is the first value after the pipe symbol."
+                },
+                {
+                    "fromSide": "The side of the new intermediate node from which the edge will originate (e.g., 'left', 'top', etc.). This is the second value after the pipe symbol, if provided."
+                },
+                {
+                    "toSide": "The side of the target node to which the edge will connect (e.g., 'right', 'bottom', etc.). This is the third value after the pipe symbol, if provided."
+                }
+            ]
+        },
+        "SysDynTransformNode": {
+            "desc": "Transforms selected nodes in a system dynamics canvas based on a specified command, generating new nodes using templates and updating the canvas file in place.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "sys_dyn_transform_node",
+            "wiki": "To use this tool, set a command node (color 2) with a transformation type, select target nodes (color 4), and run the tool to automatically transform each target node according to the specified type, adding the results as new neighbor nodes and updating the canvas in place.",
+            "args": [
+                {
+                    "transform_as": "Specifies the transformation type to apply to target nodes (e.g., manual_flow, manual_constant, or another template name). This is the value after the pipe symbol | in the command node's text."
+                }
+            ]
+        },
+        "SysDynAsConstant": {
+            "desc": "Transforms specified nodes in a system dynamics canvas JSON file into constant-type nodes and updates their content and color.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "sys_dyn_as_constant",
+            "wiki": "To use this tool, select a command node (color '2') and one or more target nodes (color '4') in your system dynamics canvas JSON, then run the tool to transform each target node into a constant-type node, updating the canvas in place and resetting node colors after processing.",
+            "args": []
+        },
+        "ConnectToChild": {
+            "desc": "Connects all selected parent nodes to a single child node in a specified direction, updating node colors and creating edges accordingly on a canvas.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "connect_to_child",
+            "wiki": "To use this tool, set a command node to orange (color '2') with a direction (top, bottom, left, or right) after a '|' in its text, select at least two parent nodes as green (color '4'), and run the tool to connect all parents to the extreme node in the specified direction, resetting node colors afterward.",
+            "args": [
+                {
+                    "direction": "Specifies the direction (top, bottom, left, right) to determine which node is chosen as the child node. Placed after the '|' in the command node text."
+                }
+            ]
+        },
+        "SysDynOrganize": {
+            "desc": "This tool organizes and arranges system dynamics nodes in a canvas JSON file by computing their layout and updating their positions and connections.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "sys_dyn_organize",
+            "wiki": "To use this tool, select a command node (type '2', usually colored red) and relevant system nodes (type '4', usually colored green) in your canvas JSON, then run the function to automatically organize and spatially arrange the system dynamics nodes within the group.",
+            "args": []
+        },
+        "SysDynTransformFull": {
+            "desc": "Decomposes a system dynamics model node from a canvas JSON file into intermediate nodes (constants, stocks, flows, etc.), adds them to the canvas, and updates node colors.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "sys_dyn_transform_full",
+            "wiki": "To use this tool, select a single target node (color 4) containing a full system dynamics model in your canvas JSON, run the tool, and it will decompose the model into intermediate nodes (constants, stocks, flows, etc.) arranged around the target, updating the canvas in place.",
+            "args": []
+        },
+        "QuickFormat": {
+            "desc": "Cleans and reformats JSON blocks in specific nodes, updating their text and color, and dispatches these changes for reactive handling.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "quick_format",
+            "wiki": "To use this tool, set one node to color '2' (command) and target nodes to color '4', then run the tool to reformat the JSON blocks in target nodes and reset their colors.",
+            "args": []
+        },
+        "PlotData": {
+            "desc": "This tool generates and executes Python scripts to create plots from specified data nodes based on a user query, saves the resulting images, and updates the data structure with references to the plots.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "plot_data",
+            "wiki": "To use this tool, add a command node (type '2') with a plotting instruction (separated by '|'), select target nodes (type '4') containing data structures, and run the tool to automatically generate, execute, and save plot images as new nodes linked to the originals.",
+            "args": [
+                {
+                    "instruction": "A string describing the plot to generate (e.g., 'plot a histogram of column A'). This is the main user query specifying what kind of plot to create."
+                },
+                {
+                    "local_folder": "Optional. A string specifying the local folder name where plot images should be saved. If omitted, defaults to 'plot_data_images'."
+                }
+            ]
+        },
+        "SysDynTransformFrom": {
+            "desc": "This tool processes a system dynamics canvas JSON file to transform and group target nodes based on a command node's instructions, generating a new node and updating the canvas accordingly.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "sys_dyn_transform_from",
+            "wiki": "To use this tool, set a command node (color '2') specifying the transformation type, select target nodes (color '4'), and run the tool to generate a single system dynamics node representing all targets, with results and connections updated in the canvas JSON.",
+            "args": [
+                {
+                    "transform_as": "Type of transformation to apply to the target nodes (e.g., 'flow', 'stock', etc.)."
+                },
+                {
+                    "fromSide": "The side of the source node from which the connection should originate (e.g., 'left', 'top', 'right', 'bottom')."
+                },
+                {
+                    "toSide": "The side of the target node to which the connection should attach (e.g., 'left', 'top', 'right', 'bottom')."
+                }
+            ]
+        },
+        "SysDynCheck": {
+            "desc": "This tool analyzes a system dynamics canvas for undefined variable dependencies, visualizes them, and updates the canvas layout accordingly.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_sys_dyn.py",
+            "function": "sys_dyn_check",
+            "wiki": "To use this tool, add a command node of type '2' (orange) to your system dynamics canvas, then run the function with the canvas JSON file path to check for undefined dependencies and visualize them as new nodes just outside the group.",
+            "args": []
+        },
+        "ExecuteScript": {
+            "desc": "This tool reloads a data file, executes scripts referenced by certain nodes, updates their visual state, and dispatches these changes to a central handler for reactivity.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "execute_script",
+            "wiki": "To use this tool, set a command node (type '2') and one or more target nodes (type '4') in your canvas JSON, each with a 'script_path' in their text; run the tool to execute each script and reset node colors to '0' for reactivity.",
+            "args": []
+        },
+        "PrepareSequence": {
+            "desc": "Generates and saves an execution sequence for nodes in a canvas JSON file, then updates the canvas with a summary node and color change.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "prepare_sequence",
+            "wiki": "To use this tool, add a command node of type '2' to your canvas JSON, group it with target nodes, then run the function to automatically generate and save an execution sequence JSON file and a summary node for review.",
+            "args": [
+                {
+                    "sequence_path": "Custom path to save the generated sequence JSON file. Specify after the pipe symbol (|) in the command node text."
+                }
+            ]
+        },
+        "ExecuteSequence": {
+            "desc": "Executes a sequence of node operations on a canvas JSON file, updating node colors and triggering analysis for each step as defined in a sequence JSON.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "execute_sequence",
+            "wiki": "To use this tool, provide a canvas JSON file and a sequence JSON file (optionally specified in the command node text), then run the function to automatically update node colors and trigger analysis for each step in the sequence.",
+            "args": [
+                {
+                    "sequence_path": "Path to a custom sequence JSON file to use for node operations, specified after the pipe symbol (|) in the command node's text."
+                }
+            ]
+        },
+        "DtNext": {
+            "desc": "Generates and adds child nodes to selected target nodes in a data tree, using either user instructions or heuristics, and updates node properties accordingly.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_next",
+            "wiki": "To use this tool, select target nodes (color 4, green) and activate with a heuristic node (color 2, orange); optionally provide user instructions after a '|' in the heuristic node's text, then run the tool to generate and attach child nodes based on the parent content and instructions.",
+            "args": [
+                {
+                    "modifications": "A dictionary of key-value pairs representing the fields or properties to be modified in the root node. Used to guide downstream node generation and improve accuracy."
+                }
+            ]
+        },
+        "DtNextUtility": {
+            "desc": "This tool generates or updates utility-driven child nodes for specific targets in a decision tree, dispatching each change via a central handler to ensure real-time updates and concurrency.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_next_utility",
+            "wiki": "To use this tool, set a command node (color '2') and target nodes (color '4') in your canvas JSON, then run the tool to automatically generate utility-driven child nodes for each target, with updates dispatched via a central handler and node colors reset after processing.",
+            "args": [
+                {
+                    "instructions": "Optional instructions for utility generation, parsed from the command node text after the pipe symbol (|)."
+                }
+            ]
+        },
+        "DtFillChildren": {
+            "desc": "Automatically fills the 'children' field for target nodes in a decision tree JSON file based on user instructions and utility metrics.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_fill_children",
+            "wiki": "To use this tool, set up a decision tree JSON file with a command node (type '2') containing user instructions and target nodes (type '4'), then run the function to automatically fill each target node's 'children' field with probability-weighted child options based on the context and instructions.",
+            "args": [
+                {
+                    "user_instruction": "A free-form instruction or command provided by the user after the pipe symbol (|) in the command node's text. This guides how child nodes should be generated for each target node."
+                }
+            ]
+        },
+        "DtMultiUtility": {
+            "desc": "This tool processes a decision tree JSON file to generate and attach utility nodes to specified targets based on user instructions and utility metrics.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_multi_utility",
+            "wiki": "To use this tool, set a command node (type '2') with user instructions and target nodes (type '4'), then run the tool to automatically generate and attach utility nodes for each target based on the decision tree structure and instructions.",
+            "args": [
+                {
+                    "instructions": "A string containing user instructions or commands to guide how utility nodes should be generated for the target nodes. This is entered after the pipe symbol '|' in the command node's text."
+                }
+            ]
+        },
+        "DtManualTerminal": {
+            "desc": "Creates and links utility nodes for each target node in a data graph, updating the graph reactively after each change without normalizing probabilities.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_manual_terminal",
+            "wiki": "To use this tool, set target nodes to type '4' with 'children' specs, run the function, and it will immediately create downstream utility nodes for each child, updating the canvas reactively and resetting node colors without batching or file writes.",
+            "args": []
+        },
+        "DtTerminalNodeTransformation": {
+            "desc": "Transforms decision tree terminal nodes in a data file by generating updated utility-node JSON blocks using an LLM, dispatching each change reactively to a central handler without mutating the original data.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_terminal_node_transformation",
+            "wiki": "To use this tool, set a command node (color '2') and one or more target nodes (color '4') in your canvas JSON, then run the tool to transform each target node into a complete utility-node dict using LLM guidance, with updates applied immediately and node colors reset to '0' after processing.",
+            "args": [
+                {
+                    "user_instruction": "A freeform instruction string provided by the user after the pipe symbol (|) in the command node. This guides the transformation logic for utility nodes."
+                }
+            ]
+        },
+        "DtInitializeRoot": {
+            "desc": "Initializes and adds a root node to a decision tree in a canvas JSON file, linking it to the command node and updating the file.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_initialize_root",
+            "wiki": "To use this tool, add a command node of type '2' to your canvas group, format its text as 'desc|child1,child2,...' (optional), and run the function to automatically create and link a decision tree root node to the left of the group.",
+            "args": [
+                {
+                    "desc": "A description for the root node, placed immediately after the first pipe symbol (|) in the command node's text."
+                },
+                {
+                    "children": "A comma-separated list of child node names, placed after the second pipe symbol (|) in the command node's text. Each child will be assigned an equal probability."
+                }
+            ]
+        },
+        "DtUpdateNode": {
+            "desc": "Updates each target node's JSON block in a canvas file using user instructions, utility metrics, and a template, by calling an LLM and saving the changes.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_update_node",
+            "wiki": "To use this tool, set a command node (type '2') with optional instructions, select target nodes (type '4') to update, and run the tool to rewrite each target node's JSON block using utility metrics, a template, and your instructions; nodes are updated in-place and reset to color 0.",
+            "args": [
+                {
+                    "user_instruction": "A free-form instruction or command provided by the user after the '|' symbol in the command node. This guides how the target node's JSON should be updated (e.g., 'increase threshold to 0.8', 'add a description field', 'remove deprecated keys')."
+                }
+            ]
+        },
+        "DtBuildFromDict": {
+            "desc": "This tool reconstructs a decision tree on a canvas from a dictionary structure by creating nodes and edges, integrating them into an existing JSON canvas file.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_build_from_dict",
+            "wiki": "To use this tool, select a green (color 4) node containing a decision tree dictionary and a red (color 2) command node in your canvas, then run the tool to reconstruct the decision tree structure as nodes and edges in the canvas.",
+            "args": []
+        },
+        "DtMorph": {
+            "desc": "This tool updates a decision tree in a canvas JSON file by applying user instructions to a selected node and appending the modified tree as a new node.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_morph",
+            "wiki": "To use this tool, select a green (color 4) target node containing a decision tree, ensure its parent node contains user instructions, select a command node (type 2), and run the tool to morph the decision tree according to the instructions, with results saved as a new node in the canvas.",
+            "args": []
+        },
+        "DtProduceDict": {
+            "desc": "Builds and executes a decision tree from a canvas file, then adds the results and updates node colors for reactivity.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_dt.py",
+            "function": "dt_produce_dict",
+            "wiki": "To use this tool, select the command node (color 2, orange) in your canvas file, ensure the decision tree and utility nodes are well-defined in the same group, and run the tool to automatically build and execute a decision tree, with results added as a new node and the command node color reset.",
+            "args": []
+        },
+        "BuilderCheckFunctions": {
+            "desc": "This tool analyzes a source code file to summarize its functions and identifies which are most relevant to a user query, updating a canvas JSON file with the results.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_builder.py",
+            "function": "builder_check_functions",
+            "wiki": "To use this tool, add a command node (type '2') with text in the format 'cmd_name | file_path | query', set its color to red, and run the tool to identify and summarize the most relevant functions in the specified source file for your query.",
+            "args": [
+                {
+                    "file_path": "Path to the source code file to analyze"
+                },
+                {
+                    "query": "A natural language description of the user's task or what they want to achieve"
+                }
+            ]
+        },
+        "BuilderToTatinFormat": {
+            "desc": "This tool converts target nodes in a canvas to a Tatin-compatible format and appends the results as new nodes, updating node colors to indicate processing.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_builder.py",
+            "function": "builder_to_tatin_format",
+            "wiki": "To use this tool, set the command node to color '2' and target nodes to color '4' in your canvas file, then run the tool to generate Tatin-compatible versions of each target node as new neighbors.",
+            "args": [
+                {
+                    "user_query": "A user-supplied query or instruction, provided after the pipe symbol (|) in the command node's text. This is extracted and used to guide the transformation or formatting of the target nodes."
+                }
+            ]
+        },
+        "BuilderTatin": {
+            "desc": "This tool processes a canvas JSON file, parses instructions from a specific node, resets node colors, and runs a bottom-up code generation routine, saving the output to a specified file.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_builder.py",
+            "function": "builder_tatin",
+            "wiki": "To use this tool, set a command node to color '2' (orange) in your canvas JSON, optionally specify an output path in the node text, and run the function with your canvas file path; the tool will process from green (4) nodes upward, reset the command node color, and generate output at the specified location.",
+            "args": [
+                {
+                    "output_path": "Optional file path where the output Python file will be saved; specified after the pipe '|' symbol in the command node text."
+                }
+            ]
+        },
+        "QuickSim": {
+            "desc": "This tool processes nodes in a data file, generates new nodes based on user queries, and sends updates to a hub without modifying the original data in place.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/tmp_hub.py",
+            "function": "quick_sim",
+            "wiki": "To use this tool, set one command node to color '2' and one or more target nodes to color '4' in your canvas file, then run the tool to generate new answer nodes for each target based on the command node's query, with all updates sent via the hub.",
+            "args": []
+        },
+        "XCompress": {
+            "desc": "This tool compresses the x-axis positions of selected green nodes in a dataset by a specified factor and updates the data accordingly.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "x_compress",
+            "wiki": "To use this tool, set one node to color '2' (command) and select target nodes with color '4' (green), then run the tool to compress their x-axis positions by the specified factor (default 0.7 or override via '|factor' in the command node's text); the command node resets to color '0' after execution.",
+            "args": [
+                {
+                    "compression_factor": "The factor by which to compress the x-positions of the selected nodes; specified after the pipe symbol (|) in the command node's text."
+                }
+            ]
+        },
+        "AddHeuristics": {
+            "desc": "Adds a new heuristic/tool entry to the tools registry by parsing a command from a canvas JSON file and updating the registry accordingly.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "add_heuristics",
+            "wiki": "To use this tool, add a command node (color 2) to your canvas JSON with a command line specifying the target file, function, description, wiki, tool name, and tools path, then run the tool to register a new heuristic/tool and reset the node color.",
+            "args": [
+                {
+                    "target_file": "The file path or name where the heuristic/tool should be registered."
+                },
+                {
+                    "target_func": "The function name within the target file to associate with the heuristic/tool."
+                },
+                {
+                    "desc": "Optional. A short description of the heuristic/tool."
+                },
+                {
+                    "wiki": "Optional. A wiki URL or reference for more information about the heuristic/tool."
+                },
+                {
+                    "tool_name": "Optional. The name to register the tool/heuristic as."
+                },
+                {
+                    "tools_path": "Optional. The path to the tools registry JSON file. Defaults to ~/obsidian/m0me/tools.json if not provided."
+                }
+            ]
+        },
+        "TranscribeImage": {
+            "desc": "This tool scans a graph for image-containing nodes, transcribes the images' contents using an AI model, and adds the transcriptions as new neighbor nodes in the graph.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "transcribe_image",
+            "wiki": "To use this tool, set a command node to color '2' and target nodes to color '4' in your canvas file, then run the tool to transcribe images referenced in markdown within each green node and add the results as new neighbor nodes.",
+            "args": [
+                {
+                    "model": "Specifies the model to use for the unconstrained_task. Add after the pipe symbol (|) in the command node, e.g., 'transcribe_image | default'."
+                }
+            ]
+        },
+        "ApplyRegexSingleResult": {
+            "desc": "This tool applies an LLM-generated regex extractor to each target node in a canvas JSON, replacing each with a single result node containing the extracted data in plain text or JSON format.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "apply_regex_single_result",
+            "wiki": "To use this tool, set a command node to orange (color '2') with optional instructions, mark target nodes as green (color '4'), and run the tool to extract regex-based results from each target, creating a single result node per target and preserving parent links.",
+            "args": [
+                {
+                    "json": "If present after the pipe (|), output will be a JSON list of matches instead of plain text."
+                },
+                {
+                    "additional_instructions": "Any other text after the pipe (|) is treated as extra instructions for the regex extraction agent, influencing how the extraction is performed."
+                }
+            ]
+        },
+        "TranscribeFreeformGraph": {
+            "desc": "This tool processes hand-drawn graph images referenced in specific nodes of a JSON graph, transcribes their structure, and updates the source graph with the extracted nodes and edges, marking relevant nodes as completed.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "transcribe_freeform_graph",
+            "wiki": "To use this tool, set a command node (type '2') and one or more green nodes (type '4') in your canvas JSON, each referencing a hand-drawn graph image (as ![[path.png]]); run the tool to transcribe the graphs, update the source graph with detected nodes and edges, and mark processed nodes as completed.",
+            "args": [
+                {
+                    "model": "Optional model choice for extraction (e.g., g5, g41, etc.); specified after the pipe symbol '|' in the command node's text. If omitted, defaults to 'default'."
+                }
+            ]
+        },
+        "TranscribeMultiImages": {
+            "desc": "Transcribes text (including math, tables, and lists) from multiple images referenced in green nodes of a graph JSON and adds the transcription as a new node to the graph.",
+            "source_file": "/home/mehdimounsif/Codes/my_libs/mome_hub/hub_quick_heuristics.py",
+            "function": "transcribe_multi_images",
+            "wiki": "Select a red (type '2') command node and one or more green (type '4') nodes containing Obsidian-style image links (`![[path]]`), then run the tool to transcribe all referenced images into a new text node attached to the command node.",
+            "args": []
+        }
+    },
+    "current_tool": "QUrl",
+    "under_mod_tool": "inspiration_enhancer",
+    "mod_hierarchy": {},
+    "mod_graph": {
+        "directed": true,
+        "multigraph": false,
+        "graph": {},
+        "nodes": [],
+        "links": []
+    }
+}

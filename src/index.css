@@ -1,0 +1,59 @@
+/* src/index.css */
+/* Pixel / retro UI font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+/* Optional monospaced coding font */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* Base typography + rendering */
+:root {
+  font-family: var(--font-family-ui);
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Assume dark app; tokens define actual colors */
+  color-scheme: dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Page background / text use design tokens */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+}
+
+/* Let App.tsx control layout, just ensure root fills viewport */
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Basic link styling; detailed colors can be overridden in components.css */
+a {
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Very generic button reset; specific button styles are in components.css */
+button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Remove default outlines only if you handle focus states yourself.
+   For now, keep them for accessibility. */
+button:focus,
+button:focus-visible {
+  outline: auto;
+}

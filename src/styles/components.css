@@ -1,0 +1,676 @@
+/* src/styles/components.css */
+
+
+/* ---------- Canvas layout ---------- */
+
+.canvas-root {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+/* ---------- Canvas text node ---------- */
+
+.text-node {
+  position: relative;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-panel);
+  color: var(--color-text-main);
+  box-shadow: var(--shadow-small);
+  cursor: text;
+  font-size: var(--font-size-md);
+  max-width: 480px;
+  line-height: 1.25;
+
+  /* NEW: ensure inner content is clipped to node box */
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Read-only markdown content container */
+.text-node__content {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 0;
+}
+
+/* Editing textarea inside text node */
+.text-node__textarea {
+  width: 100%;
+  height: 100%;           /* NEW: fill node height */
+  resize: none;           /* don’t let user resize it manually */
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-panel);
+  color: var(--color-text-main);
+  padding: 6px 8px;
+  font-size: var(--font-size-md);
+  font-family: var(--font-family-mono);
+  outline: none;
+
+  /* NEW: scroll inside textarea instead of growing */
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+/* ---------- Markdown styling inside text nodes ---------- */
+
+.text-node-markdown h1 {
+  font-size: var(--font-size-xxl);   /* 12px */
+  margin: 0 0 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-soft);
+  border-bottom: 1px solid var(--color-border-strong);
+  padding-bottom: 3px;
+}
+
+.text-node-markdown h2 {
+  font-size: var(--font-size-xl);    /* 11px */
+  margin: 6px 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-main);
+}
+
+.text-node-markdown h3 {
+  font-size: var(--font-size-lg);    /* 10px */
+  margin: 4px 0 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+}
+
+.text-node-markdown p {
+  margin: 0 0 5px;
+}
+
+
+.text-node-markdown code {
+  font-family: var(
+    --font-family-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
+  font-size: 0.9em;
+  padding: 0 3px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-code);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.text-node-markdown pre {
+  margin: 4px 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-code);
+  border: 1px solid var(--color-border-subtle);
+  font-family: var(
+    --font-family-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
+  font-size: 0.85em;
+  overflow-x: auto;
+}
+
+/* ---------- React Flow node resizer (handles + lines) ---------- */
+
+.text-node-resizer-line {
+  background: rgba(148, 163, 184, 0.6); /* if desired, add a token later */
+}
+
+.text-node-resizer-handle {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-light);
+  border: 1px solid var(--color-bg-main);
+}
+
+/* ---------- React Flow handles for edges ---------- */
+
+.text-node-handle {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-bg-handle);
+  border: 1px solid var(--color-border-light);
+}
+
+/* ---------- Invisible edge drag areas for resizing ---------- */
+
+.text-node-edge-drag {
+  position: absolute;
+  z-index: 5;
+}
+
+/* Use type-specific modifiers for cursor / dimensions if you like */
+.text-node-edge-drag--top,
+.text-node-edge-drag--bottom {
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+}
+
+.text-node-edge-drag--left,
+.text-node-edge-drag--right {
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+/* ---------- Node text editor specifics ---------- */
+
+.node-text-editor-label {
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Generic shared modal styles ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-modal);
+  backdrop-filter: blur(2px);
+  z-index: 60;
+}
+
+.modal {
+  width: 420px;
+  max-width: 90vw;
+  max-height: 70vh;
+  background: var(--color-bg-panel);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-elevated);
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal--narrow {
+  width: 360px;
+}
+
+.modal-header {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-md);
+  color: var(--color-text-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-close-button {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.modal-body-scroll {
+  flex: 1;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+}
+
+.modal-footer {
+  margin-top: var(--spacing-lg);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+}
+
+.btn-outline {
+  border: 1px solid var(--color-border-button);
+  background: var(--color-bg-panel);
+  color: var(--color-text-main);
+}
+
+.btn-primary {
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-bg);
+  color: var(--color-text-main);
+}
+
+/* Extra: neutral secondary button (used in modals) */
+.btn-secondary {
+  border: 1px solid var(--color-border-button);
+  background: var(--color-bg-panel);
+  color: var(--color-text-main);
+}
+
+/* Small icon-only buttons */
+
+.btn-icon-small {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--color-bg-button);
+  color: var(--color-text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btn-danger-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--color-danger);
+  background: var(--color-bg-button);
+  color: var(--color-danger-soft);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: var(--shadow-tiny);
+}
+
+/* ---------- Inputs / textareas ---------- */
+
+.input-text {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-panel);
+  color: var(--color-text-main);
+  font-size: var(--font-size-md);
+  outline: none;
+}
+
+.textarea {
+  width: 100%;
+  resize: vertical;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-panel);
+  color: var(--color-text-main);
+  padding: 6px 8px;
+  font-size: var(--font-size-md);
+  font-family: inherit;
+  outline: none;
+}
+
+/* Generic textarea used across CodeExec, Surgeon, etc. */
+.tool-textarea {
+  width: 100%;
+  resize: vertical;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-panel);
+  color: var(--color-text-main);
+  padding: 6px 8px;
+  font-size: var(--font-size-md);
+  font-family: inherit;
+  outline: none;
+}
+
+/* ---------- Tool lists (LaToile, Engine, CodeArtist, canvas selection) ---------- */
+
+.tool-list {
+  flex: 1;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+}
+
+.tool-list-item {
+  padding: 6px 10px;
+  font-size: var(--font-size-md);
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+  display: flex;
+  flex-direction: column;     /* stack name + desc */
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.tool-list-item:hover {
+  background: var(--color-bg-subtle);
+}
+
+/* Expanded state: give more breathing room */
+.tool-list-item--expanded {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--color-bg-subtle);
+  transform: scale(1.01);
+  box-shadow: var(--shadow-small);
+}
+
+.tool-list-item-name {
+  margin-bottom: 0;
+}
+
+/* Base description styling */
+.tool-list-item-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Markdown-specific tweaks */
+.tool-list-item-desc--markdown p {
+  margin: 0 0 2px;
+}
+
+.tool-list-item-desc--markdown ul,
+.tool-list-item-desc--markdown ol {
+  margin: 2px 0 2px 14px;
+  padding-left: 10px;
+}
+
+.tool-list-item-desc--markdown code {
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+}
+
+.tool-list-empty {
+  padding: 8px 10px;
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Command palette ---------- */
+
+.command-palette-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10vh;
+  background: var(--overlay-command);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+}
+
+.command-palette-container {
+  width: 480px;
+  max-width: 90vw;
+  background: var(--color-bg-panel);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-elevated);
+  padding: 8px 10px;
+}
+
+.command-palette-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-panel);
+  color: var(--color-text-main);
+  outline: none;
+  font-size: var(--font-size-lg);
+}
+
+.command-palette-suggestions {
+  margin-top: var(--spacing-sm);
+  max-height: 220px;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+}
+
+.command-palette-suggestion-item {
+  padding: 6px 10px;
+  font-size: var(--font-size-md);
+  cursor: pointer;
+  color: var(--color-text-main);
+}
+
+.command-palette-suggestion-item--selected,
+.command-palette-suggestion-item:hover {
+  background: var(--color-bg-subtle);
+}
+
+.command-palette-helper {
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Node toolbar (Canvas nodes) ---------- */
+
+.node-toolbar {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-small);
+}
+
+/* Positioning wrappers for top/bottom toolbars */
+.node-toolbar--top {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 20;
+  transform: translate(0%, -100%);
+}
+
+.node-toolbar--bottom {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 20;
+  transform: translate(0%, 0);
+}
+
+/* Each button + submenu container */
+.node-toolbar__item {
+  position: relative;
+  display: inline-block;
+}
+
+/* Main button in toolbar */
+.node-toolbar__button {
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 2px 6px;
+  cursor: pointer;
+  background: var(--color-bg-button);
+  color: var(--color-text-main);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Active/open group button state */
+.node-toolbar__button--active-group {
+  background: var(--color-accent-bg);
+  color: var(--color-text-soft);
+}
+
+/* Icon + label + caret in button */
+.node-toolbar__icon {
+  font-size: 12px;
+}
+
+.node-toolbar__label {
+  /* inherit font-size from button; extra tweaks if needed */
+}
+
+.node-toolbar__caret {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* Submenu container */
+.node-toolbar__submenu {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  padding: 4px 6px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-small);
+  display: inline-flex;
+  gap: 4px;
+  z-index: 999;
+}
+
+/* Direction modifiers */
+.node-toolbar__submenu--horizontal {
+  flex-direction: row;
+}
+
+.node-toolbar__submenu--vertical {
+  flex-direction: column;
+}
+
+/* Buttons inside submenu */
+.node-toolbar__submenu-button {
+  border-radius: var(--radius-md);
+  padding: 2px 6px;
+  background: var(--color-bg-button);
+  color: var(--color-text-main);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------- Left sidebar ---------- */
+
+.left-sidebar {
+  width: 20px;
+  background: var(--color-bg-panel);
+  border-right: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  gap: 12px;
+  color: var(--color-text-main);
+  z-index: 10;
+}
+
+.left-sidebar__button {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--color-bg-button);
+  color: var(--color-text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 12px;
+}
+
+/* ---------- Edges ---------- */
+
+.styled-edge {
+  stroke: var(--color-border-light);
+  stroke-width: 1.5;
+}
+
+.styled-edge-arrow {
+  fill: var(--color-border-light);
+}
+
+/* ---------- Node color swatches (for toolbar) ---------- */
+
+.node-color-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 1px; /* keep it sharp, retro */
+  display: inline-block;
+  box-shadow: var(--shadow-tiny);
+  border: 1px solid var(--color-border-light);
+}
+
+/* Map indices to token colors */
+.node-color-swatch--0 {
+  background: var(--node-color-0);
+}
+
+.node-color-swatch--1 {
+  background: var(--node-color-1);
+}
+
+.node-color-swatch--2 {
+  background: var(--node-color-2);
+}
+
+.node-color-swatch--3 {
+  background: var(--node-color-3);
+}
+
+.node-color-swatch--4 {
+  background: var(--node-color-4);
+}
+
+.node-color-swatch--5 {
+  background: var(--node-color-5);
+}
+
+.node-color-swatch--6 {
+  background: var(--node-color-6);
+}

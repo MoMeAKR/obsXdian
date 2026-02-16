@@ -1,0 +1,117 @@
+/* src/styles/tokens.css */
+
+/* Retro / golden-era CRT theme */
+:root[data-theme='retro'] {
+  --color-bg-main: #020203;
+  --color-bg-panel: #040309;
+  --color-bg-subtle: #0a050f;
+  --color-border-default: #ffbf1f;
+  --color-border-subtle: #7a4a12;
+  --color-border-strong: #ffd75a;
+  --color-border-light: #ffe9b0;
+  --color-border-button: #9b5a16;
+  --color-text-main: #ffe8a3;
+  --color-text-muted: #f3c767;
+  --color-text-soft: #fff3c7;
+  --color-accent: #ff9a2a;
+  --color-accent-bg: #471b05;
+  --color-danger: #ff5f5f;
+  --color-danger-soft: #ffbaba;
+  --color-bg-code: #020203;
+  --color-bg-handle: #07040f;
+  --color-bg-button: #05040a;
+  --overlay-modal: rgba(18, 10, 2, 0.85);
+  --overlay-command: rgba(2, 4, 10, 0.7);
+  --shadow-tiny: 0 0 4px rgba(255, 191, 31, 0.6);
+  --shadow-small: 0 0 10px rgba(255, 191, 31, 0.5);
+  --shadow-elevated: 0 0 24px rgba(255, 191, 31, 0.55);
+  --node-color-0: #ffbf1f;
+  --node-color-1: #ff5f9a;
+  --node-color-2: #ff8c3a;
+  --node-color-3: #ffe45a;
+  --node-color-4: #7dff80;
+  --node-color-5: #59c9ff;
+  --node-color-6: #c27dff;
+  --radius-sm: 0px;
+  --radius-md: 1px;
+  --radius-lg: 2px;
+  --radius-pill: 999px;
+  --spacing-xs: 2px;
+  --spacing-sm: 4px;
+  --spacing-md: 7px;
+  --spacing-lg: 10px;
+  --font-family-ui: "Press Start 2P", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-size-xs: 5px;
+  --font-size-sm: 6px;
+  --font-size-md: 7px;
+  --font-size-lg: 10px;
+  --font-size-xl: 11px;
+  --font-size-xxl: 12px;
+}
+
+/* Corporate / minimalist theme */
+:root[data-theme='corporate'] {
+  --color-bg-main: #0b0b10;
+  --color-bg-panel: #13131a;
+  --color-bg-subtle: #1b1b24;
+
+  --color-border-default: #2f3640;
+  --color-border-subtle: #20232a;
+  --color-border-strong: #3d4450;
+  --color-border-light: #4b5260;
+  --color-border-button: #3d4450;
+
+  --color-text-main: #f5f5f7;
+  --color-text-muted: #a0a4af;
+  --color-text-soft: #ffffff;
+
+  --color-accent: #4b8cff;
+  --color-accent-bg: rgba(75, 140, 255, 0.18);
+
+  --color-danger: #ff4b5c;
+  --color-danger-soft: rgba(255, 75, 92, 0.2);
+
+  --color-bg-code: #050509;
+  --color-bg-handle: #191926;
+  --color-bg-button: #171720;
+
+  --overlay-modal: rgba(2, 4, 10, 0.7);
+  --overlay-command: rgba(2, 4, 10, 0.7);
+
+  --shadow-tiny: 0 0 4px rgba(0, 0, 0, 0.4);
+  --shadow-small: 0 8px 16px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+  --node-color-0: #3e4a5f;
+  --node-color-1: #ff7a7a;
+  --node-color-2: #ffb35c;
+  --node-color-3: #ffd966;
+  --node-color-4: #5fd28b;
+  --node-color-5: #4b8cff;
+  --node-color-6: #b58cff;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+
+  --font-family-ui: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-family-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 14px;
+  --font-size-xl: 16px;
+  --font-size-xxl: 18px;
+}
